@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SCHAIN365 — the simple multi-site ERP for SMEs: stock, purchasing, production, sales and finance on one platform. Book your demo.">
+  <title>SCHAIN365 — Take back control of your stock and margins</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f9d8f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- =====================================================================
+     CUSTOMISE BEFORE GOING LIVE (see website/README.md):
+     - public contact details in assets/js/site-config.js
+       (email, phone, WhatsApp Business, form endpoint)
+     - company name / legal notice in the footer
+     - colours at the top of assets/css/style.css (:root variables)
+     ===================================================================== -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#top">
+      <span class="brand-mark">S365</span> SCHAIN365
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+            aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#solution">Solution</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gains">What you gain</a></li>
+        <li class="nav-item"><a class="nav-link" href="#modules">Modules</a></li>
+        <li class="nav-item"><a class="nav-link" href="#architecture">Architecture</a></li>
+        <li class="nav-item"><a class="nav-link" href="#infrastructure">Infrastructure</a></li>
+        <li class="nav-item"><a class="nav-link" href="#demarrage">Getting started</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tarifs">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="index-en.html" aria-label="English version">EN</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html" aria-label="Version française">FR</a></li>
+        <li class="nav-item ms-lg-3"><a class="btn btn-outline-brand btn-sm" href="presentation-en.html">
+          <i class="bi bi-easel2 me-1"></i>Presentation</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm" href="#contact">
+          <i class="bi bi-calendar-check me-1"></i>Book a demo</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="badge-soft"><i class="bi bi-broadcast me-1"></i>Multi-site ERP for SMEs</span>
+        <h1>Your stock, your margins, your sites: <span style="color:var(--brand-gold)">finally under control.</span></h1>
+        <p class="lead mt-3">
+          Stock, purchasing, production, sales and finance on a single platform.
+          See what is really happening — and decide faster.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-brand btn-lg" href="#contact">
+            <i class="bi bi-calendar-check me-1"></i>Book my demo
+          </a>
+          <a class="btn btn-outline-brand btn-lg" href="#gains">
+            <i class="bi bi-graph-up-arrow me-1"></i>See what I gain
+          </a>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <span class="tag bg-light">12 modules</span>
+          <span class="tag bg-light">Multi-site</span>
+          <span class="tag bg-light">No Docker</span>
+          <span class="tag bg-light">Real data only</span>
+        </div>
+      </div>
+      <div class="col-lg-5 hero-visual">
+        <div class="hero-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <small>Your whole business</small>
+              <div class="kpi mt-2">12</div>
+              <div>modules, one single platform</div>
+            </div>
+            <i class="bi bi-grid-1x2-fill fs-3" style="color:var(--brand-gold)"></i>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <small>Reliable stock</small>
+              <div class="kpi mt-2">100%</div>
+              <div>of movements traced and justified</div>
+            </div>
+            <i class="bi bi-box-seam fs-3" style="color:var(--brand-gold)"></i>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <small>Multi-site</small>
+              <div class="kpi mt-2">1</div>
+              <div>single view across all your sites</div>
+            </div>
+            <i class="bi bi-diagram-3 fs-3" style="color:var(--brand-gold)"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="gains" class="border-bottom">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-9">
+        <div class="eyebrow">What you gain</div>
+        <h2>Less time reconciling. <span style="color:var(--brand-teal-dark)">More time deciding.</span></h2>
+        <p class="lead mt-3">
+          SCHAIN365 does not sell a list of features. It gives you back control over what really
+          matters: your stock, your costs and your decisions.
+        </p>
+      </div>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6 col-lg-4"><div class="feature-card gain-card">
+        <div class="feature-icon"><i class="bi bi-cash-coin"></i></div>
+        <h3>Protect your margin</h3>
+        <p class="text-secondary mb-2">Check every purchase before payment and see your true margin, <strong>product by product</strong>.</p>
+        <span class="tag">Real cost</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card gain-card">
+        <div class="feature-icon"><i class="bi bi-box-seam"></i></div>
+        <h3>Lose less stock</h3>
+        <p class="text-secondary mb-2">Know what is truly available and get alerted <strong>before</strong> shortages or overstock happen.</p>
+        <span class="tag">Reliable stock</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card gain-card">
+        <div class="feature-icon"><i class="bi bi-truck"></i></div>
+        <h3>Keep customer promises</h3>
+        <p class="text-secondary mb-2">Sell only what is ready, ship only what is compliant, and keep proof all the way to receipt.</p>
+        <span class="tag">Quality under control</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card gain-card">
+        <div class="feature-icon"><i class="bi bi-diagram-3"></i></div>
+        <h3>Run all your sites</h3>
+        <p class="text-secondary mb-2">Each site keeps its autonomy; the hub shares what matters across the whole group.</p>
+        <span class="tag">Multi-site</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card gain-card">
+        <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+        <h3>Keep proof of everything</h3>
+        <p class="text-secondary mb-2">Who did what, when and why: every sensitive action is traced and controlled.</p>
+        <span class="tag">Audit &amp; roles</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card gain-card">
+        <div class="feature-icon"><i class="bi bi-speedometer2"></i></div>
+        <h3>Decide faster</h3>
+        <p class="text-secondary mb-2">Clear dashboards, reliable indicators and alerts at the right time.</p>
+        <span class="tag">Steering</span>
+      </div></div>
+    </div>
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-10">
+        <div class="placeholder-note">
+          <strong>Lightweight deployment — one server, PostgreSQL, HTTPS, no Docker.</strong>
+          The pilot starts on your most profitable scope, with your own starting indicators.
+        </div>
+        <div class="text-center mt-4">
+          <a class="btn btn-brand btn-lg" href="#contact" data-plan="Gain estimate">
+            <i class="bi bi-calculator me-1"></i>Estimate my gain
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="border-bottom" id="solution">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-9">
+        <div class="eyebrow">The cost of inaction</div>
+        <h2>What you are losing without seeing it.</h2>
+        <p class="lead mt-3">
+          Stock sitting idle, margin quietly eroding, decisions taken blind: without a clear view,
+          every month costs more than the software.
+        </p>
+      </div>
+    </div>
+    <div class="row g-4 mt-4">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+          <h3>Stock sitting idle</h3>
+          <p class="mb-0 text-secondary">You tie up money in quantities you do not need and discover shortages too late.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-node-plus"></i></div>
+          <h3>Margin slipping away</h3>
+          <p class="mb-0 text-secondary">Without checks before payment, price and quantity gaps slip through.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-fingerprint"></i></div>
+          <h3>Decisions in the dark</h3>
+          <p class="mb-0 text-secondary">Conflicting numbers, outdated files, unclear ownership: you move forward without a safety net.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="modules">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">The suite</div>
+      <h2>12 modules. One single platform.</h2>
+      <p class="lead mx-auto" style="max-width:760px">Everything you need to run your business, from supplier to end customer, with no re-keying and no parallel files.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-diagram-3"></i></div>
+        <h3>Organisation &amp; master data</h3>
+        <p class="text-secondary mb-2">Sites, products, suppliers and customers: clean data, shared by everyone.</p>
+        <span class="tag">Master data</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-box-seam"></i></div>
+        <h3>Stock &amp; movements</h3>
+        <p class="text-secondary mb-2">Receipts, issues and adjustments: every movement is traced and stock is always right.</p>
+        <span class="tag">Stock</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-arrow-left-right"></i></div>
+        <h3>Inter-site transfers</h3>
+        <p class="text-secondary mb-2">Move goods between sites without creating phantom stock.</p>
+        <span class="tag">Transfers</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-clipboard-check"></i></div>
+        <h3>Physical inventory</h3>
+        <p class="text-secondary mb-2">Count, identify variances and adjust with a full audit trail.</p>
+        <span class="tag">Inventory</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-cart4"></i></div>
+        <h3>Purchasing &amp; receipts</h3>
+        <p class="text-secondary mb-2">Order, receive partially and check before you pay.</p>
+        <span class="tag">Purchasing</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-gear-wide-connected"></i></div>
+        <h3>Production</h3>
+        <p class="text-secondary mb-2">Bills of materials and manufacturing orders that consume and produce for real.</p>
+        <span class="tag">Production</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-shield-exclamation"></i></div>
+        <h3>Quality</h3>
+        <p class="text-secondary mb-2">Track non-conformities through to closure and make the right calls.</p>
+        <span class="tag">Quality</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-truck"></i></div>
+        <h3>Sales &amp; deliveries</h3>
+        <p class="text-secondary mb-2">Sell what is available, ship what is ready and keep the proof.</p>
+        <span class="tag">Sales</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-bar-chart-line"></i></div>
+        <h3>Reporting &amp; KPIs</h3>
+        <p class="text-secondary mb-2">Reliable indicators and XLSX/PDF exports ready to share.</p>
+        <span class="tag">Steering</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-hdd-network"></i></div>
+        <h3>Inter-site synchronisation</h3>
+        <p class="text-secondary mb-2">A central hub to share what matters between sites, with no silent overwrite.</p>
+        <span class="tag">Multi-site</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-people"></i></div>
+        <h3>Users, roles &amp; permissions</h3>
+        <p class="text-secondary mb-2">Each user sees and does only what concerns them.</p>
+        <span class="tag">Security</span>
+      </div></div>
+      <div class="col-md-6 col-lg-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-journal-check"></i></div>
+        <h3>Audit &amp; health</h3>
+        <p class="text-secondary mb-2">An immutable log and a verifiable system health status at any time.</p>
+        <span class="tag">Traceability</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="eyebrow">Architecture</div>
+        <h2>Solid behind the interface.</h2>
+        <p class="lead">
+          Clear rules, automatic checks and protected data. SCHAIN365 is built to be reliable from
+          day one and easy to grow.
+        </p>
+        <ul class="check-list mt-4">
+          <li>Your data stays with you: deployment on your server, no Docker or Kubernetes.</li>
+          <li>Every action goes through permissions, business rules, workflow and auditing.</li>
+          <li>One local database per site and a secure hub to share key data.</li>
+          <li>SQLite to evaluate, PostgreSQL in production: switching is just configuration.</li>
+          <li>Native XLSX/PDF exports; no simulated Excel/SharePoint connector.</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <div class="stack">
+          <div class="stack-node">Your team - web browser</div>
+          <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+          <div class="stack-node">Modern interface - HTMX + Bootstrap 5</div>
+          <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+          <div class="stack-node accent">Business controls - permissions - workflow - audit</div>
+          <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+          <div class="stack-node">Your data - PostgreSQL or SQLite</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-navy" id="multisite">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="eyebrow">Multi-site</div>
+        <h2>Many sites. One single view.</h2>
+        <p class="lead">
+          Each site works with its own data. The hub shares what matters with the other sites —
+          with no silent overwrite: every conflict is identified and resolved with a reason.
+        </p>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-sm-6"><div class="panel" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:.8rem;padding:1.2rem">
+            <h3 style="color:var(--brand-gold)">Site A - Lyon</h3>
+            <p class="mb-0">Its stock, its orders, its teams. A local database, even offline.</p>
+          </div></div>
+          <div class="col-sm-6"><div class="panel" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:.8rem;padding:1.2rem">
+            <h3 style="color:var(--brand-gold)">Site B - Casablanca</h3>
+            <p class="mb-0">The same tool, a distinct scope. It receives the group's shared data.</p>
+          </div></div>
+          <div class="col-12"><div class="panel" style="background:rgba(15,157,143,.18);border:1px solid rgba(255,255,255,.2);border-radius:.8rem;padding:1.2rem">
+            <h3 style="color:var(--brand-gold)">Central hub - secure exchanges</h3>
+            <p class="mb-0">Where your sites meet. Every exchange is verified and traced; a conflict is resolved explicitly, never overwritten.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="infrastructure">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">Technical side</div>
+      <h2>Ready for your infrastructure.</h2>
+      <p class="lead mx-auto" style="max-width:760px">No Docker, no Kubernetes, no complexity. One server, PostgreSQL and HTTPS: SCHAIN365 installs simply at your premises.</p>
+    </div>
+    <div class="row g-4 mb-2">
+      <div class="col-md-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-house-gear"></i></div>
+        <h3>You stay in control</h3>
+        <p class="mb-0 text-secondary">Your data stays in your infrastructure. No dependency on a proprietary cloud.</p>
+      </div></div>
+      <div class="col-md-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+        <h3>Light to operate</h3>
+        <p class="mb-0 text-secondary">Python, a web server, PostgreSQL. No cluster to maintain or containers to orchestrate.</p>
+      </div></div>
+      <div class="col-md-4"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <h3>Secure by default</h3>
+        <p class="mb-0 text-secondary">HTTPS, secure cookies, access control and externalised secrets. The right settings from day one.</p>
+      </div></div>
+    </div>
+    <details class="tech-details mt-4">
+      <summary><i class="bi bi-sliders me-1"></i>See the technical prerequisites</summary>
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr><th style="width:24%">Component</th><th>To provide in your infrastructure</th><th style="width:30%">Delivered by SCHAIN365</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Application server</strong></td>
+            <td>Linux or Windows, Python 3.13. Size according to volume: 2 vCPU / 4 GB RAM to start, 4 vCPU / 8 GB RAM recommended in production.</td>
+            <td>Complete Django application, diagnostic and bootstrap commands.</td>
+          </tr>
+          <tr>
+            <td><strong>PostgreSQL</strong></td>
+            <td>Version 14+ recommended. One local database per site, plus a "hub" database if inter-site synchronisation is enabled. Backups are your responsibility.</td>
+            <td>Migrations, models and compatible repositories. No schema migration to write.</td>
+          </tr>
+          <tr>
+            <td><strong>Reverse proxy & TLS</strong></td>
+            <td>nginx, IIS or Apache with a valid certificate. Forward the <code>X-Forwarded-Proto: https</code> header.</td>
+            <td>Hardened HTTPS settings: redirect, HSTS, Secure cookies, CSRF origins.</td>
+          </tr>
+          <tr>
+            <td><strong>WSGI server</strong></td>
+            <td>gunicorn (Linux) or waitress (Windows): dependency to add depending on your platform.</td>
+            <td>WSGI/ASGI entry points and Whitenoise static-file configuration.</td>
+          </tr>
+          <tr>
+            <td><strong>File storage</strong></td>
+            <td>A local directory or persistent volume for media and collected static files.</td>
+            <td><code>collectstatic</code> and a static-file manifest checked at startup.</td>
+          </tr>
+          <tr>
+            <td><strong>Secrets & configuration</strong></td>
+            <td>Environment variables: SECRET_KEY, local and hub DSNs, ALLOWED_HOSTS, admin password, sync secret. No secret in the code.</td>
+            <td>Startup checks that reject a weak or inconsistent configuration.</td>
+          </tr>
+          <tr>
+            <td><strong>Network (multi-site)</strong></td>
+            <td>Outbound HTTPS on port 443 between each site and the hub, shared signing secret, synchronised clocks (NTP).</td>
+            <td>HMAC signed transport, idempotency, logging of forged attempts.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    </details>
+    <div class="placeholder-note mt-4">
+      <i class="bi bi-info-circle me-1"></i>
+      The sizes above are starting recommendations. Final sizing depends on the number of sites,
+      users and transaction volume; it is validated together during the assessment.
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="demarrage">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">How it works</div>
+      <h2>From demo to deployment, made simple.</h2>
+      <p class="lead mx-auto" style="max-width:760px">Three steps, one goal: a measurable result with SCHAIN365, fast.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Demo on your data</h3>
+          <p class="text-secondary mb-0">We walk through your real flows together. In 30 minutes you see what SCHAIN365 changes in practice.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Framed pilot</h3>
+          <p class="text-secondary mb-0">We start on your most profitable scope, with clear starting indicators measured up front.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Deployment and adoption</h3>
+          <p class="text-secondary mb-0">Installation at your premises, team training, then expansion module by module.</p>
+        </div>
+      </div>
+    </div>
+    <details class="tech-details mt-4">
+      <summary><i class="bi bi-terminal me-1"></i>See the installation commands (technical team)</summary>
+    <div class="row g-4 mt-2">
+      <div class="col-lg-6">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Prepare the environment</h3>
+          <p class="text-secondary mb-2">Python 3.13, reachable PostgreSQL and a project directory.</p>
+          <div class="code-block"><span class="prompt">PS&gt;</span> python -m venv .venv
+<span class="prompt">PS&gt;</span> .\.venv\Scripts\Activate.ps1
+<span class="prompt">PS&gt;</span> pip install -r requirements.txt</div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Configure without secrets in the code</h3>
+          <p class="text-secondary mb-2">Copy the template and fill in the environment variables.</p>
+          <div class="code-block"><span class="prompt">PS&gt;</span> copy .env.example .env
+# SECRET_KEY, ERP_ADMIN_PASSWORD
+# STORAGE_BACKEND=postgresql
+# POSTGRES_DSN=postgresql://user:pass@host:5432/schain365
+# SYNC_HUB_DSN=postgresql://user:pass@host:5432/schain365_hub</div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Check the storage switch</h3>
+          <p class="text-secondary mb-2">The command compares the declared backend with the real engine and tests both databases.</p>
+          <div class="code-block"><span class="prompt">PS&gt;</span> python manage.py check_storage
+storage_backend : postgresql
+default : ... connexion=ok
+hub     : ... connexion=ok</div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="step">
+          <span class="step-num">4</span>
+          <h3>Apply migrations</h3>
+          <p class="text-secondary mb-2">The local database and the hub are migrated separately.</p>
+          <div class="code-block"><span class="prompt">PS&gt;</span> python manage.py migrate
+<span class="prompt">PS&gt;</span> python manage.py migrate --database=hub</div>
+        </div>
+        <div class="step">
+          <span class="step-num">5</span>
+          <h3>Seed base data and harden</h3>
+          <div class="code-block"><span class="prompt">PS&gt;</span> python manage.py bootstrap_erp
+<span class="prompt">PS&gt;</span> python manage.py collectstatic --noinput
+<span class="prompt">PS&gt;</span> python manage.py check --deploy</div>
+          <p class="text-secondary mt-2 mb-0">The <code>admin</code> account is created with the password defined in the environment.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">6</span>
+          <h3>Start and verify</h3>
+          <div class="code-block"><span class="prompt">PS&gt;</span> python manage.py runserver 127.0.0.1:8000
+# production: gunicorn / waitress behind the TLS proxy</div>
+          <p class="text-secondary mt-2 mb-0">Open <code>/accounts/login/</code> then <code>/health/</code>: both databases must be <code>ok</code>.</p>
+        </div>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section id="presentation">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="eyebrow">Presentation</div>
+        <h2>A deck ready for your board.</h2>
+        <p class="lead">
+          20 clear slides to present the project: the problem, the gains, the solution, the costs
+          and the next steps. PDF export included.
+        </p>
+        <ul class="check-list mt-4">
+          <li>20 slides, 16:9 format</li>
+          <li>Keyboard, touch and full-screen navigation</li>
+          <li>Ready-to-download PDF version</li>
+        </ul>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-brand" href="presentation-en.html"><i class="bi bi-easel2 me-1"></i>Open the presentation</a>
+          <button class="btn btn-ghost" type="button" data-print-deck><i class="bi bi-printer me-1"></i>Print / PDF</button>
+          <a class="btn btn-outline-light" href="SCHAIN365_Presentation_EN.pdf" style="border-color:var(--brand-line);color:var(--brand-navy)"><i class="bi bi-download me-1"></i>Download PDF</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="slide" style="display:block;min-height:330px">
+          <div class="eyebrow">Preview - slide 1</div>
+          <h2 style="font-size:clamp(1.6rem,3vw,2.4rem)">SCHAIN365</h2>
+          <p class="statement">Your stock, your costs, your sites: finally under control.</p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span class="tag">Gains</span><span class="tag">Multi-site</span>
+            <span class="tag">Security</span><span class="tag">Simple deployment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="tarifs">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">Pricing</div>
+      <h2>You only pay for what serves you.</h2>
+      <p class="lead mx-auto" style="max-width:820px">Pricing depends on your scope: number of sites, users and level of support. Together we prioritise what brings you the most value, fastest.</p>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-md-4"><div class="price-card">
+        <h3>Starter</h3>
+        <div class="price-value">On request</div>
+        <p class="text-secondary">To test SCHAIN365 on a reduced scope.</p>
+        <ul class="check-list">
+          <li>1 site, up to 10 users</li>
+          <li>Stock, master data and reporting modules</li>
+          <li>Guided installation and short training</li>
+          <li>SQLite or PostgreSQL database</li>
+        </ul>
+        <a class="btn btn-ghost w-100 mt-4" href="#contact" data-plan="Starter">Talk to us</a>
+      </div></div>
+      <div class="col-md-4"><div class="price-card featured">
+        <span class="price-badge">Recommended</span>
+        <h3>Production</h3>
+        <div class="price-value">On request</div>
+        <p class="text-secondary">To run your business every day, across several sites.</p>
+        <ul class="check-list">
+          <li>Unlimited sites and users</li>
+          <li>All business modules</li>
+          <li>Secure inter-site synchronisation</li>
+          <li>PostgreSQL, hardened HTTPS, audits and backups</li>
+          <li>Team training and priority support</li>
+        </ul>
+        <a class="btn btn-brand w-100 mt-4" href="#contact" data-plan="Production">Request a quote</a>
+      </div></div>
+      <div class="col-md-4"><div class="price-card">
+        <h3>Enterprise</h3>
+        <div class="price-value">On request</div>
+        <p class="text-secondary">For a tailored, governed and scalable deployment.</p>
+        <ul class="check-list">
+          <li>Everything in Production</li>
+          <li>Integrations and custom development</li>
+          <li>Recovery plan and optional managed operations</li>
+          <li>Change management and SLA</li>
+        </ul>
+        <a class="btn btn-ghost w-100 mt-4" href="#contact" data-plan="Enterprise">Contact us</a>
+      </div></div>
+    </div>
+    <div class="placeholder-note mt-4">
+      The scopes above are indicative and validated together. No price is shown before your needs are defined:
+      we prefer an accurate quote to a marketing number.
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">FAQ</div>
+      <h2>What we are asked most often</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">Do I need Docker or Kubernetes?</button></h2>
+            <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">No. SCHAIN365 installs on a standard server with Python, PostgreSQL and HTTPS. SQLite is enough to evaluate.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Can we keep using Excel?</button></h2>
+            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes, to import and export your data as XLSX. However, we do not simulate real-time Excel/SharePoint synchronisation: your data lives in a reliable database.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">How does synchronisation between sites work?</button></h2>
+            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Each site sends signed events to a central hub, which shares them with the other sites. A conflict is never overwritten: it is recorded and resolved with a reason.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">Who can change sensitive data?</button></h2>
+            <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Each user sees and does only what their rights allow, site by site. Every sensitive action is traced: who, when, what and why.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">Are stock balances stored?</button></h2>
+            <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">No: they are calculated from movements. Result: no gap between a memorised figure and reality, and a history you can rebuild at any time.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6">How do we actually get started?</button></h2>
+            <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">With a demo on your data, a pilot on your most profitable scope, then a progressive deployment. You receive the configuration and the operations guide.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q7">How is the gain measured?</button></h2>
+            <div id="q7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">We agree your starting indicators together — shortages, tied-up stock, inventory variances, reconciliation lead times — and compare like for like after the pilot. No generic percentage, no empty promise.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="contact">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">Let's talk about your needs</div>
+      <h2>Book your SCHAIN365 demo</h2>
+      <p class="lead mx-auto" style="max-width:760px">Tell us what costs you the most today. We will get back to you quickly with a slot and a demo suited to your business.</p>
+    </div>
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-5">
+        <h3 class="h4 mb-3">Choose the channel that suits you</h3>
+        <div class="d-grid gap-3">
+          <a class="contact-channel" data-contact-email data-subject="SCHAIN365 demo request" href="mailto:mezianeotk@gmail.com?subject=SCHAIN365%20demo%20request">
+            <span class="contact-channel-icon"><i class="bi bi-envelope"></i></span>
+            <span><strong>Email</strong><br><span class="text-secondary" data-contact-email-label>mezianeotk@gmail.com</span></span>
+          </a>
+          <a class="contact-channel" data-channel-wrap="phone" data-contact-phone href="tel:" hidden>
+            <span class="contact-channel-icon"><i class="bi bi-telephone"></i></span>
+            <span><strong>Phone</strong><br><span class="text-secondary" data-contact-phone-label></span></span>
+          </a>
+          <a class="contact-channel" data-channel-wrap="whatsapp" data-contact-whatsapp href="#" target="_blank" rel="noopener" hidden>
+            <span class="contact-channel-icon contact-channel-icon-wa"><i class="bi bi-whatsapp"></i></span>
+            <span><strong>WhatsApp Business</strong><br><span class="text-secondary">Prefilled message to request a demo</span></span>
+          </a>
+        </div>
+        <p class="text-secondary small mt-4 mb-0">Prefer to discover the product first? <a href="presentation-en.html">Open the presentation</a>.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="contact-form-card">
+          <h3 class="h4 mb-1">Describe your needs</h3>
+          <p class="text-secondary mb-4">Fields marked * are required. No commitment.</p>
+          <form class="row g-3" data-lead-form novalidate>
+            <div class="col-md-6">
+              <label class="form-label" for="lead-name">Full name *</label>
+              <input class="form-control" id="lead-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="lead-company">Company *</label>
+              <input class="form-control" id="lead-company" name="company" type="text" autocomplete="organization" maxlength="120" required>
+              <div class="invalid-feedback">Please enter your company name.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="lead-email">Work email *</label>
+              <input class="form-control" id="lead-email" name="email" type="email" autocomplete="email" maxlength="180" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="lead-phone">Phone (optional)</label>
+              <input class="form-control" id="lead-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="lead-sites">Number of sites</label>
+              <select class="form-select" id="lead-sites" name="sites">
+                <option value="">To be defined</option>
+                <option value="1">1 site</option>
+                <option value="2-4">2 to 4 sites</option>
+                <option value="5-10">5 to 10 sites</option>
+                <option value="10+">More than 10 sites</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="lead-need">Main need *</label>
+              <select class="form-select" id="lead-need" name="need" required>
+                <option value="">Choose…</option>
+                <option value="Stock and inventory">Stock and inventory</option>
+                <option value="Purchasing and receiving">Purchasing and receiving</option>
+                <option value="Production and MRP">Production and MRP</option>
+                <option value="Sales and shipping">Sales and shipping</option>
+                <option value="Steering and reporting">Steering and reporting</option>
+                <option value="Other">Other</option>
+              </select>
+              <div class="invalid-feedback">Please choose your main need.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="lead-message">Your context *</label>
+              <textarea class="form-control" id="lead-message" name="message" rows="4" maxlength="2000" placeholder="Sites involved, volumes, current pain points, target timeline..." required></textarea>
+              <div class="invalid-feedback">Please briefly describe your needs.</div>
+            </div>
+            <div class="contact-hp" aria-hidden="true">
+              <label for="lead-gotcha">Leave this field empty</label>
+              <input type="text" id="lead-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="lead-consent" name="consent" required>
+                <label class="form-check-label" for="lead-consent">I agree to be contacted about my request. *</label>
+                <div class="invalid-feedback">Please tick this box so we can reply to you.</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-brand btn-lg w-100" type="submit" data-lead-submit><i class="bi bi-send me-1"></i>Send my demo request</button>
+              <p class="form-text mb-0 mt-2">Your details are only used to answer your request. No commitment.</p>
+            </div>
+            <div class="col-12"><div data-lead-error class="alert alert-danger mt-3 mb-0 d-none" role="alert" aria-live="polite"></div></div>
+          </form>
+          <div data-lead-success class="alert alert-success mt-3 mb-0 d-none" role="status" aria-live="polite">
+            <strong>Thank you!</strong> Your demo request has been sent. We will get back to you quickly.<br>
+            <button type="button" class="btn btn-sm btn-link p-0 mt-1" data-lead-reset>Send another request</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-navy">
+  <div class="container text-center">
+    <div class="eyebrow">Next step</div>
+    <h2>Ready to see SCHAIN365 on your data?</h2>
+    <p class="lead mx-auto" style="max-width:720px">Tell us in a few words what costs you the most today: stock, purchasing, production or steering. We will get back to you quickly with a slot for your demo.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+      <a class="btn btn-brand btn-lg" href="#contact">
+        <i class="bi bi-envelope me-1"></i>Book my demo
+      </a>
+      <a class="btn btn-outline-brand btn-lg" href="presentation-en.html">View the presentation</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-brand"><span class="brand-mark">S365</span> SCHAIN365</div>
+        <p class="mb-0">The simple multi-site ERP for SMEs. Stock, purchasing, production, sales and finance on one single platform.</p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white">Discover</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="#solution">The cost of inaction</a></li>
+          <li><a href="#gains">What you gain</a></li>
+          <li><a href="#modules">The modules</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="presentation-en.html">Customer presentation</a></li>
+          <li><a href="index-en.html">English</a> / <a href="index.html">Francais</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white">Contact</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="mailto:mezianeotk@gmail.com" data-contact-email data-subject="SCHAIN365 demo request"><i class="bi bi-envelope me-1"></i><span data-contact-email-label>mezianeotk@gmail.com</span></a></li>
+          <li data-channel-wrap="phone" hidden><a href="tel:" data-contact-phone><i class="bi bi-telephone me-1"></i><span data-contact-phone-label></span></a></li>
+          <li data-channel-wrap="whatsapp" hidden><a href="#" data-contact-whatsapp target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>WhatsApp Business</a></li>
+          <li><a href="#contact"><i class="bi bi-calendar-check me-1"></i>Book my demo</a></li>
+          <li><a href="presentation-en.html"><i class="bi bi-easel2 me-1"></i>View the presentation</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 small">
+      <span>&copy; <span data-year></span> SCHAIN365. All rights reserved.</span>
+      <span>Simple deployment - No Docker - Real data only.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="contact-dock no-print" data-contact-dock hidden aria-label="Contact rapide">
+  <a class="contact-dock-btn" data-channel-wrap="phone" data-contact-phone href="tel:" aria-label="Appeler SCHAIN365"><i class="bi bi-telephone-fill"></i></a>
+  <a class="contact-dock-btn contact-dock-wa" data-channel-wrap="whatsapp" data-contact-whatsapp href="#" target="_blank" rel="noopener" aria-label="WhatsApp SCHAIN365"><i class="bi bi-whatsapp"></i></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guide de démo interactif SCHAIN365 : checklist, minuteur, script de présentation et liens vers l'ERP.">
+  <title>Guide de démo — SCHAIN365</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' text-anchor='middle' fill='%23f2b134'%3ED%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <style>
+    .demo-top { background:var(--brand-navy); color:#fff; padding:1.4rem 0; }
+    .demo-top h1 { font-size:1.7rem; margin:0; }
+    .demo-config { background:var(--brand-light); border-bottom:1px solid var(--brand-line); padding:.9rem 0; }
+    .demo-config label { font-size:.8rem; font-weight:700; color:var(--brand-muted); margin-bottom:.2rem; }
+    .demo-config input { font-size:.88rem; }
+    .step-card { border:1px solid var(--brand-line); border-radius:.9rem; background:#fff; margin-bottom:.9rem; overflow:hidden; }
+    .step-card.done { border-color:var(--brand-teal); background:#f3fbf9; }
+    .step-card.optional { border-left:4px solid var(--brand-gold); }
+    .step-head { display:flex; gap:.85rem; align-items:flex-start; padding:1rem 1.1rem .5rem; }
+    .step-check { width:24px; height:24px; accent-color:var(--brand-teal); flex:none; margin-top:.15rem; cursor:pointer; }
+    .step-num { font-weight:800; color:var(--brand-teal); font-variant-numeric:tabular-nums; }
+    .step-title { font-weight:700; font-size:1.08rem; margin:0; }
+    .step-body { padding:0 1.1rem 1rem 3.9rem; }
+    .step-meta { display:flex; flex-wrap:wrap; gap:.35rem; margin:.35rem 0 .7rem; }
+    .meta-pill { font-size:.7rem; font-weight:700; padding:.18rem .55rem; border-radius:2rem; background:rgba(11,31,58,.07); color:var(--brand-navy); }
+    .meta-pill.phase-Avant { background:#e7f0ff; color:#1d4ed8; }
+    .meta-pill.phase-Demo { background:rgba(15,157,143,.15); color:var(--brand-teal-dark); }
+    .meta-pill.phase-Après { background:#fff3d9; color:#8a5b00; }
+    .demo-block { margin-bottom:.55rem; }
+    .demo-block strong { display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--brand-muted); margin-bottom:.15rem; }
+    .demo-block p { margin:0; font-size:.93rem; }
+    .say { background:var(--brand-light); border-left:3px solid var(--brand-teal); border-radius:0 .4rem .4rem 0; padding:.55rem .75rem; }
+    .expect { color:var(--brand-teal-dark); }
+    .step-actions { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.7rem; }
+    .step-actions a, .step-actions button { font-size:.78rem; padding:.32rem .7rem; border-radius:.4rem; text-decoration:none; }
+    .step-note { width:100%; margin-top:.7rem; font-size:.85rem; border:1px solid var(--brand-line); border-radius:.4rem; padding:.45rem .6rem; }
+    .sticky-tools { position:sticky; top:0; z-index:10; background:var(--brand-navy); color:#fff; padding:.55rem 0; }
+    .sticky-tools .progress { height:6px; background:rgba(255,255,255,.15); }
+    .sticky-tools .progress-bar { background:var(--brand-gold); }
+    .filter-btn { border:1px solid rgba(255,255,255,.3); color:#fff; background:transparent; border-radius:2rem; font-size:.75rem; padding:.25rem .7rem; }
+    .filter-btn.active { background:var(--brand-gold); border-color:var(--brand-gold); color:var(--brand-navy); font-weight:700; }
+    #clock { font-variant-numeric:tabular-nums; font-weight:800; color:var(--brand-gold); }
+    @media print {
+      .demo-top, .demo-config, .sticky-tools, .no-print, .step-actions, .step-note { display:none !important; }
+      .step-card { break-inside:avoid; page-break-inside:avoid; margin-bottom:.5rem; }
+      .step-body { padding-left:1.1rem; }
+      body { background:#fff; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="demo-top">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <div class="eyebrow" style="color:var(--brand-gold);margin:0">Outil interne · commercial</div>
+      <h1><span class="brand-mark">D</span> Guide de démo SCHAIN365</h1>
+    </div>
+    <div class="d-flex flex-wrap gap-2 no-print">
+      <a class="btn btn-outline-brand btn-sm" href="presentation.html">Deck FR</a>
+      <a class="btn btn-outline-brand btn-sm" href="demo-temps-reel.html">Démo temps réel</a>
+      <a class="btn btn-outline-brand btn-sm" href="demo-par-fonction.html">Par fonction</a>
+      <a class="btn btn-outline-brand btn-sm" href="scenarios-grades.html">Scénarios gradués</a>
+      <a class="btn btn-outline-brand btn-sm" href="presentation-en.html">Deck EN</a>
+      <a class="btn btn-outline-brand btn-sm" href="SCHAIN365_Presentation_FR.pdf">PDF</a>
+      <a class="btn btn-outline-brand btn-sm" href="index.html">Site</a>
+    </div>
+  </div>
+</div>
+
+<div class="demo-config no-print">
+  <div class="container row g-2 align-items-end">
+    <div class="col-md-5">
+      <label for="erpBase">URL de l'ERP (démo)</label>
+      <input id="erpBase" class="form-control" value="http://127.0.0.1:8000" spellcheck="false">
+    </div>
+    <div class="col-md-4">
+      <label for="siteBase">URL du site commercial</label>
+      <input id="siteBase" class="form-control" value="http://127.0.0.1:8765" spellcheck="false">
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button class="btn btn-brand btn-sm flex-fill" type="button" id="startTimer"><i class="bi bi-play-fill"></i> Démarrer</button>
+      <button class="btn btn-ghost btn-sm flex-fill" type="button" id="resetTimer">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-tools no-print">
+  <div class="container">
+    <div class="progress mb-2"><div class="progress-bar" id="bar" style="width:0%"></div></div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex flex-wrap gap-2" id="filters">
+        <button class="filter-btn active" type="button" data-filter="Tous">Tous</button>
+        <button class="filter-btn" type="button" data-filter="Avant">Avant</button>
+        <button class="filter-btn" type="button" data-filter="Démo">Démo</button>
+        <button class="filter-btn" type="button" data-filter="Après">Après</button>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span id="counter" style="font-size:.85rem">0 / 0</span>
+        <span id="clock">00:00:00</span>
+        <button class="filter-btn" type="button" id="checkAll">Tout cocher</button>
+        <button class="filter-btn" type="button" id="resetAll">Réinitialiser</button>
+        <button class="filter-btn" type="button" id="print"><i class="bi bi-printer"></i> Imprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container py-4" id="steps"></main>
+
+<div class="container pb-5 no-print">
+  <div class="placeholder-note">
+    <i class="bi bi-info-circle me-1"></i>
+    Ce guide est un outil interne : cochez les étapes au fur et à mesure, ajoutez vos notes client,
+    tout est conservé dans votre navigateur. Il ne modifie pas l'ERP. Lancez les serveurs avec
+    <code>website/start-demo.ps1</code> avant de commencer (voir <code>docs/DEMO_RUNBOOK.md</code>).
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STEPS = [
+    { phase: "Avant", min: 2, title: "Lancer l'environnement de démo",
+      action: "Dans PowerShell, à la racine du projet : <code>.\\website\\start-demo.ps1</code>. Le script copie les bases dans <code>demo-data/</code>, applique les migrations, charge le scénario industriel (18 matières, 3 fournisseurs, 3 sites, 2 BOM, MRP) puis ouvre ERP (8000) et site (8765). Les bases racines ne sont jamais modifiées.",
+      say: "« Je travaille sur une copie de nos bases de démonstration : tout ce que nous allons faire reste sans conséquence sur vos données et sur la nôtre. »",
+      expect: "Aucune erreur de port, le guide s'ouvre dans le navigateur, logs/demo-seed.log indique « Scénario industriel prêt »." },
+    { phase: "Avant", min: 1, title: "Ouvrir les 3 onglets utiles",
+      action: "Ouvrir le site commercial, le deck PDF et l'ERP. Garder ce guide ouvert à côté.",
+      say: "« Je vous laisse les trois liens : le site, la présentation et l'application elle-même. »",
+      expect: "Site HTTP 200, PDF 20 pages, page de connexion ERP visible.", links: [
+        { label: "Site", kind: "site", path: "/" },
+        { label: "Deck FR", kind: "static", path: "presentation.html" },
+        { label: "PDF", kind: "static", path: "SCHAIN365_Presentation_FR.pdf" }
+      ] },
+    { phase: "Avant", min: 1, title: "Se connecter à l'ERP",
+      action: "Ouvrir <code>/accounts/login/</code> et se connecter avec <code>admin</code> / <strong>la valeur</strong> de <code>ERP_ADMIN_PASSWORD</code> définie par l'exploitant — <strong>pas le nom de la variable</strong>. Les comptes par site et leurs identifiants sont dans <code>demo-data/DEPLOYMENT_CREDENTIALS.txt</code>.",
+      say: "« Je me connecte en Super Admin pour vous montrer les droits et l'audit, mais le profil utilisateur courant est configurable. »",
+      expect: "Tableau de bord affiché, menu latéral complet.", links: [
+        { label: "Connexion", kind: "erp", path: "/accounts/login/" }
+      ] },
+    { phase: "Avant", min: 1, title: "Vérifier la santé technique",
+      action: "Ouvrir <code>/health/</code> et lire : phase 9, database ok, hub_database ok, storage_backend sqlite.",
+      say: "« Le endpoint de santé vérifie réellement les deux bases à chaque appel : ce n'est pas un indicateur cosmétique. »",
+      expect: "JSON avec <code>\"status\": \"ok\"</code> et les deux aliases en <code>ok</code>.", links: [
+        { label: "/health/", kind: "erp", path: "/health/" }
+      ] },
+
+    { phase: "Démo", min: 3, title: "1. Tableau de bord — la promesse",
+      action: "Ouvrir <code>/</code>. Parcourir les KPI industriels (entrepôts, réservations actives, quarantaine, lots PF, plans qualité, calculs MRP) puis basculer de ALG vers ORAN via le sélecteur de site.",
+      say: "« Tout ce que vous voyez est calculé à partir d'écritures réelles. Le changement de site change le périmètre, pas l'application. »",
+      expect: "KPI cohérents avec les mouvements, sélecteur de site fonctionnel.", links: [
+        { label: "Dashboard", kind: "erp", path: "/" }
+      ] },
+    { phase: "Démo", min: 2, title: "2. Sites et référentiels",
+      action: "Ouvrir <code>/organization/</code> : montrer les 3 sites (Alger usine, Oran dépôt, Annaba agence), puis les 6 entrepôts (MP, atelier, PF, quarantaine, dépôt, transit) et leurs emplacements.",
+      say: "« L'organisation est la colonne vertébrale : chaque utilisateur est rattaché à un site, chaque écriture porte son site et son entrepôt. »",
+      expect: "Trois sites actifs, entrepôts et emplacements listés sans erreur.", links: [
+        { label: "Sites", kind: "erp", path: "/organization/" }
+      ] },
+    { phase: "Démo", min: 2, title: "3. Catalogue et règles de doublons",
+      action: "Ouvrir <code>/catalog/</code>, puis <code>/catalog/products/duplicates/</code> et <code>/catalog/rules/</code>.",
+      say: "« Les doublons sont détectés par des règles paramétrables, pas par une saisie attentive. L'import XLSX existe, le stockage Excel temps réel non. »",
+      expect: "23 produits (18 matières premières tracées + 2 produits finis), règles actives, export/import XLSX disponibles.", links: [
+        { label: "Produits", kind: "erp", path: "/catalog/" },
+        { label: "Doublons", kind: "erp", path: "/catalog/products/duplicates/" },
+        { label: "Règles", kind: "erp", path: "/catalog/rules/" }
+      ] },
+    { phase: "Démo", min: 3, title: "4. Stock — mouvements immuables",
+      action: "Ouvrir <code>/stock/</code> (53 mouvements), <code>/stock/balances/</code> et <code>/stock/alerts/</code>. Les mouvements portent désormais entrepôt, emplacement, lot, état (disponible/réservé/bloqué/quarantaine/transit). Le stock disponible = physique − réservé − bloqué.",
+      say: "« On ne modifie jamais un mouvement : on en ajoute un nouveau. Le solde n'est pas stocké, il est recalculé depuis l'historique — c'est ce qui garantit l'égalité avec le physique. »",
+      expect: "Liste des mouvements dimensionnés, soldes calculés, alertes rupture/stock bas/surstock.", links: [
+        { label: "Mouvements", kind: "erp", path: "/stock/" },
+        { label: "Soldes", kind: "erp", path: "/stock/balances/" },
+        { label: "Alertes", kind: "erp", path: "/stock/alerts/" }
+      ] },
+    { phase: "Démo", min: 2, title: "4b. Réservations et disponibilité réelle",
+      action: "Ouvrir <code>/stock/reservations/</code>. Les réservations créées par les transferts, la production et les livraisons apparaissent avec leur motif et leur référence. Une réservation libérée ne consomme pas de stock.",
+      say: "« Une réservation n'est pas une écriture de stock : elle diminue seulement la disponibilité. La libération la restitue, sans inventer de mouvement. »",
+      expect: "Réservations réelles (transit transfert, préparation production, livraison) avec quantités et statuts.", links: [
+        { label: "Réservations", kind: "erp", path: "/stock/reservations/" }
+      ] },
+    { phase: "Démo", min: 3, title: "5. Transfert inter-sites — le workflow",
+      action: "Ouvrir <code>/transfers/</code> et le détail du transfert Alger → Oran. Montrer les états DEMANDE → VALIDATION → PRÉPARATION → EN_TRANSIT → RÉCEPTION → CLÔTURE, les entrepôts source/destination, le lot et l'écart de réception (1 colis endommagé, écart approuvé).",
+      say: "« L'expédition crée une vraie sortie de stock et la réception une vraie entrée. Un écart n'est jamais écrit silencieusement : il est motivé et approuvé avant clôture. »",
+      expect: "2 transferts dont un avec écart approuvé, réservation en transit et historique de transitions.", links: [
+        { label: "Transferts", kind: "erp", path: "/transfers/" }
+      ] },
+    { phase: "Démo", min: 2, title: "6. Inventaire et écarts",
+      action: "Ouvrir <code>/inventory/</code> et la session de démonstration.",
+      say: "« Le comptage physique passe par BROUILLON → COMPTAGE → VALIDATION. L'écart est tracé avant de devenir un ajustement. »",
+      expect: "1 session d'inventaire visible avec ses lignes.", links: [
+        { label: "Inventaires", kind: "erp", path: "/inventory/" }
+      ] },
+    { phase: "Démo", min: 3, title: "7. Achats et réception partielle",
+      action: "Ouvrir <code>/purchasing/</code>, puis <code>/purchasing/orders/</code> et le détail d'une commande. La réception saisit entrepôt, lot, emplacement et conformité (CONFORME / QUARANTAINE / REJETE). Une ligne rejetée ne crée aucun mouvement et reste au restant dû.",
+      say: "« Vous réceptionnez partiellement avec conformité et traçabilité de lot : le stock n'est crédité que de ce qui est réellement accepté, et un rejet reste dû au fournisseur. »",
+      expect: "5 demandes et 5 commandes, réceptions avec lots, dont une ligne rejetée audits sans mouvement.", links: [
+        { label: "Demandes", kind: "erp", path: "/purchasing/" },
+        { label: "Commandes", kind: "erp", path: "/purchasing/orders/" }
+      ] },
+    { phase: "Démo", min: 2, title: "7b. Consultation fournisseurs et performance",
+      action: "Ouvrir <code>/purchasing/quotations/</code> (consultation comparant 2 fournisseurs sur prix, délai et qualité) puis <code>/purchasing/supplier-performance/</code>.",
+      say: "« Le choix fournisseur repose sur des offres réelles et une performance calculée, pas sur une préférence saisie. »",
+      expect: "1 consultation avec 2 offres, tableau de performance par fournisseur.", links: [
+        { label: "Consultations", kind: "erp", path: "/purchasing/quotations/" },
+        { label: "Performance", kind: "erp", path: "/purchasing/supplier-performance/" }
+      ] },
+    { phase: "Démo", min: 2, title: "8. Production — BOM et ordres de fabrication",
+      action: "Ouvrir <code>/production/</code> puis <code>/production/orders/</code> (8 OF). Une nomenclature est datée (validité), révisionnée (historique) et liée à une gamme opératoire. Les OF réservent à PRET, libèrent en EN_COURS, consomment de vrais composants, produisent un lot fini et tracent les rebuts.",
+      say: "« La nomenclature révisionnée et la gamme consomment de vrais composants et produisent un vrai lot de produit fini, avec rebuts tracés et coût calculé. »",
+      expect: "10 nomenclatures dont une révisionnée, 8 ordres de fabrication, gammes et lots visibles.", links: [
+        { label: "Nomenclatures", kind: "erp", path: "/production/" },
+        { label: "Ordres", kind: "erp", path: "/production/orders/" }
+      ] },
+    { phase: "Démo", min: 2, title: "8b. Gammes opératoires et lots de produits finis",
+      action: "Ouvrir <code>/production/routes/</code> (gammes Découpe → Assemblage → Contrôle) puis <code>/production/batches/</code>. Montrer un lot libéré après contrôle conforme et un lot encore bloqué en attente de libération qualité.",
+      say: "« Un produit fini ne part pas sans sa libération qualité : le lot reste bloqué jusqu'au contrôle conforme. »",
+      expect: "2 gammes avec opérations planifiées, 2 lots finis dont un en attente de libération.", links: [
+        { label: "Gammes", kind: "erp", path: "/production/routes/" },
+        { label: "Lots PF", kind: "erp", path: "/production/batches/" }
+      ] },
+    { phase: "Démo", min: 3, title: "8c. Règle de rupture — pas de produit fini sans matière",
+      optional: true,
+      action: "Ouvrir le détail d'un OF <code>EN_COURS</code> : le tableau « Matières premières — disponibilité réelle » affiche requis, consommé, restant, disponible et manquant par composant. Pour une preuve live : sur <code>/stock/movements/new/</code>, sortir tout le stock d'un composant (motif « Test rupture »), puis revenir sur l'OF et tenter une sortie : elle est refusée avec « Rupture de matière première ». Relancer ensuite <code>start-demo.ps1</code> pour repartir d'une copie propre.",
+      say: "« On ne fabrique pas un produit fini à partir de rien : chaque composant doit être couvert par une consommation réelle ou par le stock disponible. Un lot bloqué par la qualité ne compte pas comme disponible. »",
+      expect: "Bandeau rouge « Rupture de matière première », quantité manquante affichée, aucune sortie créée (ni mouvement ni audit de production).", links: [
+        { label: "Ordres", kind: "erp", path: "/production/orders/" },
+        { label: "Alertes rupture", kind: "erp", path: "/stock/alerts/" }
+      ] },
+    { phase: "Démo", min: 2, title: "9. Qualité et non-conformités",
+      action: "Ouvrir <code>/quality/</code> et <code>/quality/nc/</code> (3 NC). Un contrôle est adossé à un plan de contrôle avec points de contrôle et résultats mesurés. Un résultat non conforme bloque réellement le stock du lot.",
+      say: "« Une non-conformité suit son propre workflow, avec gravité, responsable et actions correctives ; le blocage du stock est une écriture réelle, pas un simple drapeau. »",
+      expect: "Contrôles qualité, points de contrôle et 3 non-conformités listées.", links: [
+        { label: "Contrôles", kind: "erp", path: "/quality/" },
+        { label: "Plans", kind: "erp", path: "/quality/plans/" },
+        { label: "Non-conformités", kind: "erp", path: "/quality/nc/" }
+      ] },
+    { phase: "Démo", min: 2, title: "10. Ventes et livraison",
+      action: "Ouvrir <code>/sales/</code> puis <code>/sales/deliveries/</code>. Une commande est marquée « à produire » et liée à un OF ; l'autre est livrée depuis le dépôt d'Oran avec entrepôt, lot, transporteur et numéro de suivi, puis expédiée.",
+      say: "« Le stock est réservé à la préparation, puis débité à l'expédition avec un vrai mouvement et un suivi transporteur. Une commande sans stock disponible bascule en « à produire » et alimente le MRP. »",
+      expect: "3 commandes client dont 1 à produire, 2 bons de livraison avec suivi d'expédition.", links: [
+        { label: "Commandes", kind: "erp", path: "/sales/" },
+        { label: "Livraisons", kind: "erp", path: "/sales/deliveries/" }
+      ] },
+    { phase: "Démo", min: 2, title: "10a. Discipline commerciale — prix, remise, devise",
+      optional: true,
+      action: "Ouvrir le détail d'une commande <code>/sales/</code> : le montant est affiché en <strong>DZD</strong>, chaque ligne montre le prix standard figé, le % de remise et le total net. Ouvrir une commande en « Demande » et ajouter une ligne : le prix catalogue est proposé automatiquement, la remise est saisie en %, l'aperçu calcule le net. Le sélecteur de produits ne contient que des produits finis — aucune matière première.",
+      say: "« On ne vend pas nos matières premières : ce sont des moyens de production. Le prix standard est figé à la commande, la remise est calculée côté serveur et auditable. Au-delà de 10 %, il faut le grain APPROVE et un motif. »",
+      expect: "Prix standard, remise, net et devise DZD visibles ; aucun SKU « MP-… » dans le formulaire d'ajout.", links: [
+        { label: "Commandes", kind: "erp", path: "/sales/" }
+      ] },
+    { phase: "Démo", min: 3, title: "10b. Planification MRP — le besoin net",
+      action: "Ouvrir <code>/planning/</code> et le détail du calcul « MRP janvier 2026 ». Les lignes sont éclatées depuis les commandes client et ordres de fabrication réels, puis tenant compte du stock disponible et des commandes d'achat ouvertes.",
+      say: "« Le MRP ne fabrique aucune donnée : il agrège des commandes et des OF existants, éclate les nomenclatures validées et propose des besoins nets que vous validez. »",
+      expect: "1 calcul MRP validé avec lignes de besoins nets et sources traçables.", links: [
+        { label: "MRP", kind: "erp", path: "/planning/" }
+      ] },
+    { phase: "Démo", min: 3, title: "11. Matrice de pouvoir (RBAC)",
+      action: "Ouvrir <code>/permissions/</code> : montrer utilisateur, rôle, module, site, action, workflow et seuil.",
+      say: "« Les droits sont évalués côté serveur, à sept dimensions. Ce n'est pas une simple existence de bouton dans l'interface. »",
+      expect: "Matrice seedée par bootstrap_erp, lignes modifiables.", links: [
+        { label: "Matrice", kind: "erp", path: "/permissions/" }
+      ] },
+    { phase: "Démo", min: 2, title: "12. Audit immuable",
+      action: "Ouvrir <code>/audit/</code> (340 entrées). Filtrer par module, utilisateur et période ; retrouver les décisions de réception, d'écart de transfert, de libération qualité et d'expédition.",
+      say: "« Le journal est filtrable, exportable et immuable pour un utilisateur standard. Un override Super Admin exige un motif et enregistre l'avant/après. »",
+      expect: "Journal chargé, filtres fonctionnels, export XLSX.", links: [
+        { label: "Audit", kind: "erp", path: "/audit/" }
+      ] },
+    { phase: "Démo", min: 3, title: "13. Reporting et KPI",
+      action: "Ouvrir <code>/reporting/</code>, <code>/reporting/definitions/</code>, <code>/reporting/snapshots/</code> et <code>/reporting/executions/</code>.",
+      say: "« Les rapports sont des définitions versionnées, les instantanés figent un état, et chaque génération est tracée. Les fichiers binaires ne sont pas stockés. »",
+      expect: "1 définition, 1 instantané et 2 exécutions de rapport.", links: [
+        { label: "KPI", kind: "erp", path: "/reporting/" },
+        { label: "Définitions", kind: "erp", path: "/reporting/definitions/" },
+        { label: "Exécutions", kind: "erp", path: "/reporting/executions/" }
+      ] },
+    { phase: "Démo", min: 4, title: "14. Hub multi-sites — le différenciateur",
+      action: "Ouvrir <code>/sync/</code>, <code>/sync/nodes/</code> (2 nœuds), <code>/sync/events/</code> (11 événements) et <code>/sync/conflicts/</code>.",
+      say: "« Chaque site pousse des événements signés HMAC vers un hub, puis les récupère avec un curseur. Un conflit n'est jamais écrasé : il est audité et résolu avec un motif. Nous ne synchronisons pas des soldes calculés. »",
+      expect: "Tableau de bord sync, 2 nœuds, événements, aucun conflit ouvert.", links: [
+        { label: "Sync", kind: "erp", path: "/sync/" },
+        { label: "Nœuds", kind: "erp", path: "/sync/nodes/" },
+        { label: "Événements", kind: "erp", path: "/sync/events/" }
+      ] },
+    { phase: "Démo", min: 4, title: "15. Le moment « preuve » : créer une écriture réelle",
+      optional: true,
+      action: "Ouvrir <code>/stock/movements/new/</code> et saisir : Sens <b>Entrée (+)</b>, Type <b>Entrée</b>, Site <b>Site Alger</b>, Produit au choix, Quantité <b>5</b>, Coût <b>0</b>, Motif <b>Demo client - reception controlee</b>. Noter le solde avant, puis retourner sur <code>/stock/balances/</code> et <code>/audit/</code>. ",
+      say: "« Je crée maintenant une écriture devant vous. Le solde augmente de 5 exactement, et l'audit enregistre l'action avec mon utilisateur et l'horodatage. Rien n'est pré-câblé. »",
+      expect: "Solde constaté +5 sur le produit choisi et nouvelle ligne d'audit. À faire UNIQUEMENT sur la base de démo copiée.",
+      links: [
+        { label: "Nouveau mouvement", kind: "erp", path: "/stock/movements/new/" },
+        { label: "Soldes", kind: "erp", path: "/stock/balances/" },
+        { label: "Audit", kind: "erp", path: "/audit/" }
+      ] },
+
+    { phase: "Après", min: 2, title: "Récapitulatif et échange",
+      action: "Reprendre les 3 arguments clés : une seule source de vérité, synchronisation signée et audit immuable, déploiement simple sans Docker.",
+      say: "« On a vu le parcours complet, de la réception à la livraison, avec des chiffres calculés et tracés. Quel est votre périmètre : combien de sites et combien d'utilisateurs ? »",
+      expect: "Vous avez noté le nombre de sites, d'utilisateurs et les contraintes d'hébergement du client." },
+    { phase: "Après", min: 2, title: "Envoyer les documents",
+      action: "Joindre le PDF et le site au mail de suivi. Modèle de mail dans <code>docs/DEMO_RUNBOOK.md</code>.",
+      say: "« Je vous envoie la présentation et le lien du site, avec une proposition adaptée à votre périmètre. »",
+      expect: "Mail envoyé sous 24 h avec le PDF et la prochaine étape chiffrée.", links: [
+        { label: "PDF FR", kind: "static", path: "SCHAIN365_Presentation_FR.pdf" },
+        { label: "PDF EN", kind: "static", path: "SCHAIN365_Presentation_EN.pdf" }
+      ] },
+    { phase: "Après", min: 1, title: "Ranger l'environnement",
+      action: "Fermer les fenêtres ERP et site. Les bases de démo restent dans <code>demo-data/</code> ; relancer le script pour repartir d'une copie propre.",
+      say: "« Je coupe les serveurs de démonstration, vos données n'ont évidemment pas été touchées. »",
+      expect: "Aucun processus Python résiduel, port 8000 et 8765 libérés." }
+  ];
+
+  var KEY = "schain365.demo.v1";
+  var state = load();
+  var filter = "Tous";
+
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+      return {
+        checked: saved.checked || {},
+        notes: saved.notes || {},
+        erp: saved.erp || "http://127.0.0.1:8000",
+        site: saved.site || "http://127.0.0.1:8765",
+        startedAt: saved.startedAt || null
+      };
+    } catch (e) {
+      return { checked: {}, notes: {}, erp: "http://127.0.0.1:8000", site: "http://127.0.0.1:8765", startedAt: null };
+    }
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+  }
+
+  function esc(text) {
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function linkHref(link) {
+    if (link.kind === "erp") return state.erp.replace(/\/$/, "") + link.path;
+    if (link.kind === "site") return state.site.replace(/\/$/, "") + link.path;
+    return link.path;
+  }
+
+  function render() {
+    var host = document.getElementById("steps");
+    var html = "";
+    STEPS.forEach(function (step, index) {
+      var done = !!state.checked[index];
+      if (filter !== "Tous" && step.phase !== filter) return;
+      var links = (step.links || []).map(function (link) {
+        return '<a class="btn btn-sm btn-outline-secondary" href="' + esc(linkHref(link)) + '" target="_blank" rel="noopener">' +
+          '<i class="bi bi-box-arrow-up-right me-1"></i>' + esc(link.label) + '</a>';
+      }).join("");
+      html += '<article class="step-card' + (done ? ' done' : '') + (step.optional ? ' optional' : '') + '" data-index="' + index + '">' +
+        '<div class="step-head">' +
+          '<input class="step-check" type="checkbox" data-check="' + index + '"' + (done ? ' checked' : '') + ' aria-label="Étape ' + (index + 1) + ' terminée">' +
+          '<div class="flex-fill">' +
+            '<div class="step-num">ÉTAPE ' + String(index + 1).padStart(2, "0") + '</div>' +
+            '<h2 class="step-title">' + esc(step.title) + (step.optional ? ' <span class="meta-pill" style="background:#fff3d9;color:#8a5b00">optionnelle</span>' : '') + '</h2>' +
+            '<div class="step-meta"><span class="meta-pill phase-' + step.phase + '">' + esc(step.phase) + '</span>' +
+              '<span class="meta-pill"><i class="bi bi-clock me-1"></i>' + step.min + ' min</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="step-body">' +
+          '<div class="demo-block"><strong>À faire</strong><p>' + step.action + '</p></div>' +
+          '<div class="demo-block say"><strong>À dire au client</strong><p>' + step.say + '</p></div>' +
+          '<div class="demo-block"><strong>Résultat attendu</strong><p class="expect">' + step.expect + '</p></div>' +
+          (links ? '<div class="step-actions">' + links + '</div>' : '') +
+          '<textarea class="step-note" data-note="' + index + '" placeholder="Note client (enregistrée localement)…">' + esc(state.notes[index] || "") + '</textarea>' +
+        '</div>' +
+      '</article>';
+    });
+    host.innerHTML = html;
+
+    host.querySelectorAll("[data-check]").forEach(function (box) {
+      box.addEventListener("change", function () {
+        state.checked[box.dataset.check] = box.checked;
+        save();
+        render();
+      });
+    });
+    host.querySelectorAll("[data-note]").forEach(function (area) {
+      area.addEventListener("input", function () {
+        state.notes[area.dataset.note] = area.value;
+        save();
+      });
+    });
+    updateStats();
+  }
+
+  function updateStats() {
+    var done = Object.keys(state.checked).filter(function (key) { return state.checked[key]; }).length;
+    document.getElementById("counter").textContent = done + " / " + STEPS.length + " étapes";
+    document.getElementById("bar").style.width = (done / STEPS.length * 100) + "%";
+  }
+
+  function tick() {
+    var el = document.getElementById("clock");
+    if (!state.startedAt) { el.textContent = "--:--:--"; return; }
+    var seconds = Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000));
+    var h = String(Math.floor(seconds / 3600)).padStart(2, "0");
+    var m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+    var s = String(seconds % 60).padStart(2, "0");
+    el.textContent = h + ":" + m + ":" + s;
+  }
+
+  document.getElementById("erpBase").value = state.erp;
+  document.getElementById("siteBase").value = state.site;
+  ["erpBase", "siteBase"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", function () {
+      state[id === "erpBase" ? "erp" : "site"] = this.value.trim();
+      save();
+      render();
+    });
+  });
+
+  document.getElementById("startTimer").addEventListener("click", function () {
+    state.startedAt = Date.now();
+    save();
+    tick();
+  });
+  document.getElementById("resetTimer").addEventListener("click", function () {
+    state.startedAt = null;
+    save();
+    tick();
+  });
+  document.getElementById("checkAll").addEventListener("click", function () {
+    STEPS.forEach(function (_, i) { state.checked[i] = true; });
+    save();
+    render();
+  });
+  document.getElementById("resetAll").addEventListener("click", function () {
+    if (!window.confirm("Réinitialiser toutes les cases et toutes les notes ?")) return;
+    state = { checked: {}, notes: {}, erp: state.erp, site: state.site, startedAt: null };
+    save();
+    render();
+    tick();
+  });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+  document.querySelectorAll("[data-filter]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      filter = button.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach(function (b) { b.classList.toggle("active", b === button); });
+      render();
+    });
+  });
+
+  render();
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

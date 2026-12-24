@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SCHAIN365 — présentation client : gains, ERP multi-sites, architecture, infrastructure requise et démarrage.">
+  <title>Présentation client — SCHAIN365</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f9d8f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="deck">
+
+<!--
+  Présentation projection + export PDF.
+  Navigation : flèches ← → , Espace, Home/End. Bouton « Imprimer / PDF ».
+  Voir website/README.md pour personnaliser les coordonnées.
+-->
+
+<div class="deck-shell">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+    <a href="index.html" class="text-white text-decoration-none">
+      <span class="brand-mark">S365</span><strong>SCHAIN365</strong>
+      <span class="text-white-50 ms-2">· Présentation client</span>
+    </a>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-light btn-sm" href="presentation-en.html">EN</a>
+      <a class="btn btn-outline-light btn-sm" href="demo-temps-reel.html"><i class="bi bi-lightning-charge me-1"></i>Démo temps réel</a>
+      <button class="btn btn-outline-light btn-sm" type="button" data-fullscreen>
+        <i class="bi bi-fullscreen me-1"></i>Plein écran
+      </button>
+      <button class="btn btn-brand btn-sm" type="button" data-print-deck>
+        <i class="bi bi-printer me-1"></i>Imprimer / PDF
+      </button>
+      <a class="btn btn-outline-light btn-sm" href="index.html"><i class="bi bi-house me-1"></i>Site</a>
+    </div>
+  </div>
+
+  <div class="progress no-print" style="height:5px;background:rgba(255,255,255,.14);border-radius:1rem">
+    <div class="progress-bar" data-deck-progress style="width:5%;background:var(--brand-gold)"></div>
+  </div>
+
+  <div class="deck-controls no-print mt-3">
+    <button type="button" data-slide-prev aria-label="Diapositive précédente"><i class="bi bi-chevron-left"></i></button>
+    <span class="deck-count"><span data-slide-current>1</span> / <span data-slide-total>20</span></span>
+    <button type="button" data-slide-next aria-label="Diapositive suivante"><i class="bi bi-chevron-right"></i></button>
+  </div>
+
+  <div data-deck>
+
+    <!-- 1 -->
+    <section class="slide active">
+      <div class="eyebrow">Présentation client · 2026</div>
+      <h1 style="font-size:clamp(2.6rem,7vw,5rem)">SCHAIN365</h1>
+      <p class="statement">Vos stocks, vos coûts, vos marges : enfin sous contrôle.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <span class="tag">12 modules</span>
+        <span class="tag">Multi-sites</span>
+        <span class="tag">Sans Docker</span>
+        <span class="tag">Données réelles uniquement</span>
+      </div>
+      <p class="text-white-50 mt-5 mb-0">Données réelles uniquement · Sans Docker · Sans simulation</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div class="eyebrow">Le coût de l'inaction</div>
+      <h2>Chaque semaine sans visibilité, de la marge s'échappe.</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Excel partout</h3><p>Chaque site tient son fichier. Les versions divergent, les doublons s'installent, personne ne sait quelle donnée est la bonne.</p></div>
+        <div class="panel"><h3>Stock invisible</h3><p>Stock en double, ruptures découvertes trop tard, surstocks immobilisés : vous financez des quantités qui ne servent pas votre chiffre d'affaires.</p></div>
+        <div class="panel"><h3>Factures sans contrôle</h3><p>Écarts de quantité ou de prix réglés après paiement, coûts débarqués mal répartis : la marge réelle reste inconnue.</p></div>
+        <div class="panel"><h3>Décisions à l'aveugle</h3><p>Les soldes affichés ne correspondent plus au physique, aucune trace fiable de qui a modifié quoi. Le coût invisible dépasse souvent celui du logiciel.</p></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div class="eyebrow">Notre réponse</div>
+      <h2>Une seule plateforme, une seule vérité</h2>
+      <p class="statement">Vos stocks, achats, production, ventes et finance travaillent ensemble. Chaque chiffre est vérifié, tracé et partagé au bon endroit.</p>
+      <div class="grid-2 mt-4">
+        <div class="panel"><h3>Autonomie locale</h3><p>Chaque site travaille avec ses propres données, même hors ligne.</p></div>
+        <div class="panel"><h3>Cohérence globale</h3><p>Le hub partage l'essentiel avec tous les sites — sans écrasement silencieux.</p></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div class="eyebrow">Ce que vous gagnez</div>
+      <h2>Moins de temps à réconcilier, plus de temps à décider</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Protéger votre marge</h3><p>Contrôlez chaque achat avant paiement et voyez votre vraie marge, <strong>produit par produit</strong>.</p></div>
+        <div class="panel"><h3>Arrêter de perdre du stock</h3><p>Sachez ce qui est réellement disponible et soyez alerté <strong>avant</strong> la rupture ou le surstock.</p></div>
+        <div class="panel"><h3>Tenir vos promesses clients</h3><p>Ne vendez que ce qui est prêt, ne livrez que ce qui est conforme, gardez la preuve jusqu'à la réception.</p></div>
+        <div class="panel"><h3>Piloter tous vos sites</h3><p>Chaque site garde son autonomie ; le hub partage l'essentiel sans écrasement silencieux.</p></div>
+        <div class="panel"><h3>Garder la preuve</h3><p>Qui a fait quoi, quand et pourquoi : chaque décision sensible est tracée et maîtrisée.</p></div>
+        <div class="panel"><h3>Décider plus vite</h3><p>Des tableaux de bord clairs, des indicateurs fiables et des alertes au bon moment.</p></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div class="eyebrow">Couverture fonctionnelle</div>
+      <h2>12 modules, de la commande à la comptabilité</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Socle & gouvernance</h3><p>Organisation multi-sites, référentiels, comptes & rôles, matrice de pouvoir, audit, DMS versionné, /health/.</p></div>
+        <div class="panel"><h3>Opérations</h3><p>Stock et mouvements immuables, transferts inter-sites, inventaires physiques, réception PDA.</p></div>
+        <div class="panel"><h3>Achats, production & qualité</h3><p>Commandes et réceptions partielles, rapprochement 3 voies, BOM et ordres de fabrication, contrôles qualité et non-conformités.</p></div>
+        <div class="panel"><h3>Coût, commercial & pilotage</h3><p>Coûts débarqués, valorisation stock/COGS, ventes et livraisons, KPI certifiés, GL/AR/AP explicite, synchronisation inter-sites.</p></div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <div class="eyebrow">Architecture</div>
+      <h2>Le code métier ne connaît pas la base de données</h2>
+      <div class="stack" style="max-width:760px;margin:0 auto">
+        <div class="stack-node">Interface · Templates + HTMX + Bootstrap 5</div>
+        <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="stack-node">Vues · HTTP, formulaires, périmètre site</div>
+        <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="stack-node accent">Services métier</div>
+        <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="stack-node">Validation · Permissions · Workflow · Audit</div>
+        <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="stack-node">Repository → Adaptateur → SQLite / PostgreSQL</div>
+      </div>
+      <p class="text-white-50 mt-4 mb-0">Bascule de SGBD par configuration : aucun modèle, aucune vue ni règle de gestion à modifier.</p>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div class="eyebrow">Multi-sites</div>
+      <h2>Un hub de faits signés, pas des soldes recopiés</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Événements</h3><p>File d'attente transactionnelle, signature HMAC, horodatage, idempotence. Rejouer un envoi est sans risque.</p></div>
+        <div class="panel"><h3>Hub central</h3><p>Journal des événements, miroirs des référentiels, curseurs par nœud, suivi des conflits.</p></div>
+        <div class="panel"><h3>Réplication</h3><p>Chaque site reçoit les événements des autres et réapplique la même règle métier localement.</p></div>
+        <div class="panel"><h3>Conflits</h3><p>Jamais écrasés : créés, audités, résolus avec un motif et un payload corrigé appliqué pour de vrai.</p></div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div class="eyebrow">Gouvernance</div>
+      <h2>Des permissions granulaires et un journal inaltérable</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Matrice de pouvoir</h3><p>Utilisateur · rôle · module · site · action · workflow · seuil. Évaluation côté serveur, pas seulement dans l'interface.</p></div>
+        <div class="panel"><h3>Override contrôlé</h3><p>Un Super Admin doit fournir un motif. Valeurs avant/après, objet, utilisateur et horodatage sont enregistrés.</p></div>
+        <div class="panel"><h3>Audit filtrable</h3><p>Recherche par module, utilisateur, objet et période. Immuable pour les utilisateurs standards.</p></div>
+        <div class="panel"><h3>Périmètre site</h3><p>Un utilisateur ne voit et ne modifie que les sites qui lui sont autorisés.</p></div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <div class="eyebrow">Fiabilité des chiffres</div>
+      <h2>Pas de solde mémorisé, pas de donnée inventée</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Mouvements immuables</h3><p>Entrées, sorties et ajustements ne sont jamais réécrits. Le solde est calculé à partir de l'historique.</p></div>
+        <div class="panel"><h3>Transferts réels</h3><p>L'expédition déclenche une sortie de stock ; la réception crée une entrée, avec contrôle de disponibilité.</p></div>
+        <div class="panel"><h3>Livraisons contrôlées</h3><p>Le stock est vérifié à la livraison. Aucune réservation fictive ne gonfle la disponibilité.</p></div>
+        <div class="panel"><h3>Imports maîtrisés</h3><p>XLSX pour référentiels et rapports ; l'adapter Excel/SharePoint temps réel reste explicitement non implémenté.</p></div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <div class="eyebrow">Pilotage</div>
+      <h2>Des indicateurs calculés, des exports tracés</h2>
+      <ul>
+        <li>Définitions de rapports avec filtres par site, période et périmètre.</li>
+        <li>Instantanés pour figer un état à une date donnée.</li>
+        <li>Exports XLSX et PDF générés à la demande.</li>
+        <li>Chaque génération est journalisée : filtres, volume, nom de fichier, utilisateur, horodatage.</li>
+        <li>Les binaires ne sont pas stockés : seules la trace et l'audit sont conservés.</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <div class="eyebrow">Stack technique</div>
+      <h2>Moderne, mais sans complexité inutile</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Application</h3><p>Django 5 · Python 3.13 · Django Templates · HTMX · Bootstrap 5.</p></div>
+        <div class="panel"><h3>Données</h3><p>SQLite pour l'évaluation, PostgreSQL pour la production. Pilote psycopg inclus.</p></div>
+        <div class="panel"><h3>Sécurité</h3><p>RBAC serveur, HMAC, HTTPS durci, cookies Secure, HSTS, contrôles de démarrage.</p></div>
+        <div class="panel"><h3>Qualité</h3><p>568 tests : 566 passed, 2 skipped, couverture 79,84 %, migrations vérifiées, diagnostics réels.</p></div>
+      </div>
+      <p class="text-white-50 mt-4 mb-0">Aucun React, aucun Docker, aucun service Microsoft requis.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <div class="eyebrow">Infrastructure requise</div>
+      <h2>Ce que vous fournissez</h2>
+      <ul>
+        <li>Un serveur Linux ou Windows avec Python 3.13 (2 vCPU / 4 Go RAM pour démarrer).</li>
+        <li>PostgreSQL 14+ : une base par site et une base « hub » si la synchronisation est activée.</li>
+        <li>Un reverse proxy TLS (nginx / IIS / Apache) avec certificat et en-tête <code>X-Forwarded-Proto</code>.</li>
+        <li>Un serveur WSGI (gunicorn ou waitress) et un répertoire persistant pour les fichiers statiques et médias.</li>
+        <li>Les secrets via variables d'environnement : SECRET_KEY, DSN, ALLOWED_HOSTS, mot de passe admin, secret de sync.</li>
+        <li>Pour le multi-sites : HTTPS sortant vers le hub, secret HMAC dédié par nœud (rotation avec grâce) et horloges synchronisées.</li>
+      </ul>
+      <p class="text-white-50 mt-4 mb-0">Nous livrons l'application, les migrations, la configuration durcie et le guide d'exploitation.</p>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide">
+      <div class="eyebrow">Démarrage</div>
+      <h2>Opérationnel en six étapes</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>1 · Environnement</h3><p>Python 3.13, venv, installation des dépendances.</p></div>
+        <div class="panel"><h3>2 · Configuration</h3><p>Copier .env.example, renseigner secrets et DSN.</p></div>
+        <div class="panel"><h3>3 · Diagnostic</h3><p><code>check_storage</code> : backend déclaré = moteur réel, bases joignables.</p></div>
+        <div class="panel"><h3>4 · Migrations</h3><p><code>migrate</code> puis <code>migrate --database=hub</code>.</p></div>
+        <div class="panel"><h3>5 · Amorçage</h3><p><code>bootstrap_erp</code>, <code>collectstatic</code>, <code>check --deploy</code>.</p></div>
+        <div class="panel"><h3>6 · Vérification</h3><p>Connexion admin et <code>/health/</code> : default et hub en <code>ok</code>.</p></div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide">
+      <div class="eyebrow">Pilote & mesure</div>
+      <h2>Un pilote cadré, un gain mesurable</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Indicateurs de départ</h3><p>Écarts d'inventaire, ruptures, stock immobilisé, délai de rapprochement achats, temps de reporting, âge des créances : mesurés sur vos données avant le pilote.</p></div>
+        <div class="panel"><h3>Ce que vous voyez</h3><p>Stock réel et disponible, écarts bloquants avant paiement, coût réel et marge par produit, preuve de chaque décision.</p></div>
+        <div class="panel"><h3>Comparaison honnête</h3><p>Mêmes périmètre et définitions après le pilote. Pas de pourcentage générique ni de promesse non vérifiée.</p></div>
+        <div class="panel"><h3>Extension progressive</h3><p>On démarre sur le périmètre le plus rentable, puis on étend module par module, avec des décisions fondées sur les chiffres.</p></div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide">
+      <div class="eyebrow">Différenciateurs</div>
+      <h2>Pourquoi choisir SCHAIN365</h2>
+      <ul>
+        <li><strong>Résultat mesurable</strong> : indicateurs de départ suivis à périmètre égal, pas de pourcentage générique.</li>
+        <li><strong>Données réelles</strong> : aucun faux bouton, aucun stock simulé, aucune écriture en mémoire.</li>
+        <li><strong>Synchronisation honnête</strong> : événements signés et conflits audités, pas d'écrasement silencieux.</li>
+        <li><strong>Sécurité par conception</strong> : RBAC serveur, override motivé avec avant/après, audit immuable.</li>
+        <li><strong>Déploiement simple</strong> : un serveur, PostgreSQL, HTTPS — pas de Docker ni de cluster.</li>
+        <li><strong>Vérifiable</strong> : 568 tests, 566 passed, 2 skipped, couverture 79,84 %, documentation livrée.</li>
+      </ul>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide">
+      <div class="eyebrow">Et maintenant ?</div>
+      <h2>Vos chiffres. Votre démo. Votre décision.</h2>
+      <p class="statement">Un pilote cadré sur votre périmètre le plus rentable, mesuré avec vos indicateurs.</p>
+      <div class="grid-2 mt-4">
+        <div class="panel"><h3>Étape 1</h3><p>Échangez sur votre contexte : sites, volumes, irritants prioritaires, hébergement.</p></div>
+        <div class="panel"><h3>Étape 2</h3><p>Démonstration sur un jeu de données représentatif de votre activité, puis indicateurs de départ.</p></div>
+        <div class="panel"><h3>Étape 3</h3><p>Chiffrage clair selon le périmètre : sites, utilisateurs, accompagnement.</p></div>
+        <div class="panel"><h3>Contact</h3><p class="mb-0"><a class="text-white" href="mailto:mezianeotk@gmail.com" data-contact-email data-subject="Demande de démo SCHAIN365"><span data-contact-email-label>mezianeotk@gmail.com</span></a><br><span class="text-white-50">Réponse rapide pour toute demande de démo.</span></p><p class="mb-0 mt-2"><a class="text-white" href="index.html#contact">Formulaire de démo</a><span data-channel-wrap="phone" hidden> · <a class="text-white" href="tel:" data-contact-phone><span data-contact-phone-label></span></a></span><span data-channel-wrap="whatsapp" hidden> · <a class="text-white" href="#" data-contact-whatsapp target="_blank" rel="noopener">WhatsApp</a></span></p></div>
+      </div>
+      <p class="text-white-50 mt-4 mb-0">Merci — SCHAIN365 · Données réelles uniquement.</p>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide">
+      <div class="eyebrow">Lots 1-3 · Opérationnel</div>
+      <h2>De la commande à la facture, sans rupture de traçabilité</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Réception PDA</h3><p>BC → session PDA → réception officielle validée. Le scan n'écrit jamais le stock.</p></div>
+        <div class="panel"><h3>Rapprochement 3 voies</h3><p>PO ↔ réception ↔ facture documentaire. Écarts motivés, approuvés et audités.</p></div>
+        <div class="panel"><h3>Facture AP</h3><p>Créée depuis le document PDA, validée seulement quand tous les contrôles sont traités.</p></div>
+        <div class="panel"><h3>Garde-fou</h3><p>Aucun paiement, aucune écriture GL et aucun mouvement stock déclenché par le scan.</p></div>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide">
+      <div class="eyebrow">Lots 4-5 · Coût réel</div>
+      <h2>Import, coûts débarqués et valorisation</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Douane maîtrisée</h3><p>Expédition → soumission → dédouanement → affectation à une réception validée.</p></div>
+        <div class="panel"><h3>Allocation</h3><p>Droits, taxes et frais répartis proportionnellement sur les lignes de réception.</p></div>
+        <div class="panel"><h3>Stock & COGS</h3><p>La valeur unitaire et le coût de vente sont recalculés par un ledger dédié.</p></div>
+        <div class="panel"><h3>Garde-fou</h3><p>Aucun mouvement physique, aucune écriture GL et aucun paiement généré par la valorisation.</p></div>
+      </div>
+    </section>
+
+    <!-- 19 -->
+    <section class="slide">
+      <div class="eyebrow">Lot 6 · Gouvernance</div>
+      <h2>Documents, audit et BI certifiée</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>DMS versionné</h3><p>Chaque version est immuable, empreinte SHA-256 et ACL explicite. Admin en lecture seule.</p></div>
+        <div class="panel"><h3>Investigation</h3><p>Timeline par objet ou utilisateur, overrides isolés, export XLSX fidèle aux filtres.</p></div>
+        <div class="panel"><h3>BI certifiée</h3><p>13 KPI gouvernés ; aucun chiffre calculé sans définition certifiée et lignage.</p></div>
+        <div class="panel"><h3>Garde-fou</h3><p>Le journal d'audit n'est jamais réécrit et aucune métrique n'est inventée.</p></div>
+      </div>
+    </section>
+
+    <!-- 20 -->
+    <section class="slide">
+      <div class="eyebrow">Lot 7 · Finance</div>
+      <h2>GL / AR / AP : comptabiliser sans payer</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Sources validées</h3><p>Factures et paiements explicitement enregistrés. Brouillons et scans exclus.</p></div>
+        <div class="panel"><h3>Idempotence</h3><p>Une clé unique par événement, verrous de ligne, écritures équilibrées et période ouverte.</p></div>
+        <div class="panel"><h3>Droit dédié</h3><p>FINANCE/POST n'est pas dans FULL : attribué à COMPTABLE et DIRECTION_SUPPLY_CHAIN.</p></div>
+        <div class="panel"><h3>Garde-fou</h3><p>Motif obligatoire, audit GL_POSTING, règles paramétrables, aucun paiement automatique.</p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="deck-hint no-print"><i class="bi bi-info-circle me-1"></i>Flèches ← → pour naviguer · Espace · Imprimer pour exporter en PDF (une diapositive par page)</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

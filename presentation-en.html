@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SCHAIN365 — customer presentation: gains, multi-site ERP, architecture, infrastructure requirements and getting started.">
+  <title>Customer presentation — SCHAIN365</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f9d8f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="deck">
+
+<!--
+  Projection deck + PDF export.
+  Navigation: left/right arrows, Space, Home/End. "Print / PDF" button.
+  See website/README.md to customise contact details.
+-->
+
+<div class="deck-shell">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+    <a href="index-en.html" class="text-white text-decoration-none">
+      <span class="brand-mark">S365</span><strong>SCHAIN365</strong>
+      <span class="text-white-50 ms-2">- Customer presentation</span>
+    </a>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-light btn-sm" href="presentation.html">FR</a>
+      <a class="btn btn-outline-light btn-sm" href="demo-temps-reel.html">Live demo (FR)</a>
+      <button class="btn btn-outline-light btn-sm" type="button" data-fullscreen>
+        <i class="bi bi-fullscreen me-1"></i>Full screen
+      </button>
+      <button class="btn btn-brand btn-sm" type="button" data-print-deck>
+        <i class="bi bi-printer me-1"></i>Print / PDF
+      </button>
+      <a class="btn btn-outline-light btn-sm" href="index-en.html"><i class="bi bi-house me-1"></i>Site</a>
+    </div>
+  </div>
+
+  <div class="progress no-print" style="height:5px;background:rgba(255,255,255,.14);border-radius:1rem">
+    <div class="progress-bar" data-deck-progress style="width:5%;background:var(--brand-gold)"></div>
+  </div>
+
+  <div class="deck-controls no-print mt-3">
+    <button type="button" data-slide-prev aria-label="Previous slide"><i class="bi bi-chevron-left"></i></button>
+    <span class="deck-count"><span data-slide-current>1</span> / <span data-slide-total>20</span></span>
+    <button type="button" data-slide-next aria-label="Next slide"><i class="bi bi-chevron-right"></i></button>
+  </div>
+
+  <div data-deck>
+
+    <!-- 1 -->
+    <section class="slide active">
+      <div class="eyebrow">Customer presentation - 2026</div>
+      <h1 style="font-size:clamp(2.6rem,7vw,5rem)">SCHAIN365</h1>
+      <p class="statement">Your stock, your costs, your margins: finally under control.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <span class="tag">12 modules</span>
+        <span class="tag">Multi-site</span>
+        <span class="tag">No Docker</span>
+        <span class="tag">Real data only</span>
+      </div>
+      <p class="text-white-50 mt-5 mb-0">Real data only - No Docker - No simulation</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div class="eyebrow">The cost of inaction</div>
+      <h2>Every week without visibility, margin leaks away.</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Excel everywhere</h3><p>Every site keeps its own file. Versions diverge, duplicates creep in, and nobody knows which figure is right.</p></div>
+        <div class="panel"><h3>Invisible stock</h3><p>Duplicated stock, shortages discovered too late, overstock tying up cash: you finance quantities that do not serve your revenue.</p></div>
+        <div class="panel"><h3>Unchecked invoices</h3><p>Quantity or price deviations settled after payment, landed costs poorly allocated: real margin stays unknown.</p></div>
+        <div class="panel"><h3>Blind decisions</h3><p>Displayed balances no longer match physical stock, with no reliable trace of who changed what. The invisible cost often exceeds the software itself.</p></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div class="eyebrow">Our answer</div>
+      <h2>One platform, one single truth</h2>
+      <p class="statement">Your stock, purchasing, production, sales and finance work together. Every figure is checked, traced and shared where it belongs.</p>
+      <div class="grid-2 mt-4">
+        <div class="panel"><h3>Local autonomy</h3><p>Each site works with its own data, even offline.</p></div>
+        <div class="panel"><h3>Global consistency</h3><p>The hub shares what matters with every site — with no silent overwrite.</p></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div class="eyebrow">What you gain</div>
+      <h2>Less time reconciling, more time deciding</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Protect your margin</h3><p>Check every purchase before payment and see your true margin, <strong>product by product</strong>.</p></div>
+        <div class="panel"><h3>Stop losing stock</h3><p>Know what is truly available and get alerted <strong>before</strong> shortages or overstock happen.</p></div>
+        <div class="panel"><h3>Keep customer promises</h3><p>Sell only what is ready, ship only what is compliant, keep the proof all the way to receipt.</p></div>
+        <div class="panel"><h3>Run all your sites</h3><p>Each site keeps its autonomy; the hub shares what matters with no silent overwrite.</p></div>
+        <div class="panel"><h3>Keep the proof</h3><p>Who did what, when and why: every sensitive decision is traced and controlled.</p></div>
+        <div class="panel"><h3>Decide faster</h3><p>Clear dashboards, reliable indicators and alerts at the right time.</p></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div class="eyebrow">Functional coverage</div>
+      <h2>12 modules, from order to accounting</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Foundation & governance</h3><p>Multi-site organisation, master data, users & roles, permission matrix, audit, versioned DMS, /health/.</p></div>
+        <div class="panel"><h3>Operations</h3><p>Stock and immutable movements, inter-site transfers, physical inventory, PDA receiving.</p></div>
+        <div class="panel"><h3>Purchasing, production & quality</h3><p>Orders and partial receipts, 3-way match, bills of materials and manufacturing orders, quality controls and non-conformities.</p></div>
+        <div class="panel"><h3>Cost, sales & steering</h3><p>Landed costs, stock/COGS valuation, sales and deliveries, certified KPIs, explicit GL/AR/AP, inter-site synchronisation.</p></div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <div class="eyebrow">Architecture</div>
+      <h2>Business code does not know the database</h2>
+      <div class="stack" style="max-width:760px;margin:0 auto">
+        <div class="stack-node">Interface - Templates + HTMX + Bootstrap 5</div>
+        <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="stack-node">Views - HTTP, forms, site scope</div>
+        <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="stack-node accent">Business services</div>
+        <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="stack-node">Validation - Permissions - Workflow - Audit</div>
+        <div class="stack-arrow"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="stack-node">Repository to adapter - SQLite / PostgreSQL</div>
+      </div>
+      <p class="text-white-50 mt-4 mb-0">Database switching is configuration-only: no model, view or business rule to change.</p>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div class="eyebrow">Multi-site</div>
+      <h2>A hub of signed facts, not copied balances</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Events</h3><p>Transactional outbox, HMAC signature, timestamp, idempotency. Replaying a send is safe.</p></div>
+        <div class="panel"><h3>Central hub</h3><p>Event journal, master-data mirrors, per-node cursors, conflict tracking.</p></div>
+        <div class="panel"><h3>Replication</h3><p>Each site receives the other sites' events and reapplies the same business rule locally.</p></div>
+        <div class="panel"><h3>Conflicts</h3><p>Never overwritten: recorded, audited and resolved with an explicit reason and a corrected payload applied for real.</p></div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div class="eyebrow">Governance</div>
+      <h2>Granular permissions and an unalterable trail</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Permission matrix</h3><p>User - role - module - site - action - workflow - threshold. Evaluated server-side, not only in the interface.</p></div>
+        <div class="panel"><h3>Controlled override</h3><p>A Super Admin must give a reason. Before/after values, object, user and timestamp are recorded.</p></div>
+        <div class="panel"><h3>Filterable audit</h3><p>Search by module, user, object and period. Immutable for standard users.</p></div>
+        <div class="panel"><h3>Site scope</h3><p>A user only sees and modifies the sites they are authorised for.</p></div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <div class="eyebrow">Trustworthy figures</div>
+      <h2>No stored balance, no invented data</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Immutable movements</h3><p>Receipts, issues and adjustments are never rewritten. Balances are calculated from history.</p></div>
+        <div class="panel"><h3>Real transfers</h3><p>Dispatch triggers a stock issue; receipt creates an entry, with availability checked.</p></div>
+        <div class="panel"><h3>Checked deliveries</h3><p>Stock is verified at delivery. No fictitious reservation inflates availability.</p></div>
+        <div class="panel"><h3>Controlled imports</h3><p>XLSX for master data and reports; the real-time Excel/SharePoint adapter is explicitly not implemented.</p></div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <div class="eyebrow">Pilotage</div>
+      <h2>Calculated indicators, traced exports</h2>
+      <ul>
+        <li>Report definitions with filters by site, period and scope.</li>
+        <li>Snapshots to freeze a state at a given date.</li>
+        <li>XLSX and PDF exports generated on demand.</li>
+        <li>Every generation is logged: filters, volume, file name, user, timestamp.</li>
+        <li>Binaries are not stored: only the trace and the audit are kept.</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <div class="eyebrow">Technology stack</div>
+      <h2>Modern, without unnecessary complexity</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Application</h3><p>Django 5 - Python 3.13 - Django Templates - HTMX - Bootstrap 5.</p></div>
+        <div class="panel"><h3>Data</h3><p>SQLite for evaluation, PostgreSQL for production. psycopg driver included.</p></div>
+        <div class="panel"><h3>Security</h3><p>Server-side RBAC, HMAC, hardened HTTPS, Secure cookies, HSTS, startup checks.</p></div>
+        <div class="panel"><h3>Quality</h3><p>568 tests: 566 passed, 2 skipped, 79.84% coverage, verified migrations, real diagnostics.</p></div>
+      </div>
+      <p class="text-white-50 mt-4 mb-0">No React, no Docker, no Microsoft service required.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <div class="eyebrow">Infrastructure required</div>
+      <h2>What you provide</h2>
+      <ul>
+        <li>A Linux or Windows server with Python 3.13 (2 vCPU / 4 GB RAM to start).</li>
+        <li>PostgreSQL 14+: one database per site and a "hub" database if synchronisation is enabled.</li>
+        <li>A TLS reverse proxy (nginx / IIS / Apache) with a valid certificate and the <code>X-Forwarded-Proto</code> header.</li>
+        <li>A WSGI server (gunicorn or waitress) and a persistent directory for static and media files.</li>
+        <li>Secrets via environment variables: SECRET_KEY, DSNs, ALLOWED_HOSTS, admin password, sync secret.</li>
+        <li>For multi-site: outbound HTTPS to the hub, dedicated HMAC secret per node (graceful rotation) and synchronised clocks.</li>
+      </ul>
+      <p class="text-white-50 mt-4 mb-0">We deliver the application, migrations, hardened configuration and an operations guide.</p>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide">
+      <div class="eyebrow">Getting started</div>
+      <h2>Up and running in six steps</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>1 - Environment</h3><p>Python 3.13, venv, dependency installation.</p></div>
+        <div class="panel"><h3>2 - Configuration</h3><p>Copy .env.example, fill in secrets and DSNs.</p></div>
+        <div class="panel"><h3>3 - Diagnostic</h3><p><code>check_storage</code>: declared backend = real engine, databases reachable.</p></div>
+        <div class="panel"><h3>4 - Migrations</h3><p><code>migrate</code> then <code>migrate --database=hub</code>.</p></div>
+        <div class="panel"><h3>5 - Seed</h3><p><code>bootstrap_erp</code>, <code>collectstatic</code>, <code>check --deploy</code>.</p></div>
+        <div class="panel"><h3>6 - Verify</h3><p>Admin login and <code>/health/</code>: default and hub both <code>ok</code>.</p></div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide">
+      <div class="eyebrow">Pilot & measurement</div>
+      <h2>A framed pilot, a measurable gain</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Starting indicators</h3><p>Inventory variances, shortages, tied-up stock, purchase reconciliation lead time, reporting time, receivables ageing: measured on your data before the pilot.</p></div>
+        <div class="panel"><h3>What you see</h3><p>Real and available stock, blocking gaps before payment, real cost and margin per product, proof of every decision.</p></div>
+        <div class="panel"><h3>Honest comparison</h3><p>Same scope and definitions after the pilot. No generic percentage, no unverified promise.</p></div>
+        <div class="panel"><h3>Progressive expansion</h3><p>We start on the most profitable scope, then extend module by module, with decisions based on the figures.</p></div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide">
+      <div class="eyebrow">Differentiators</div>
+      <h2>Why choose SCHAIN365</h2>
+      <ul>
+        <li><strong>Measurable outcome</strong>: starting indicators tracked at constant scope, no generic percentage.</li>
+        <li><strong>Real data</strong>: no fake buttons, no simulated stock, no in-memory writes.</li>
+        <li><strong>Honest synchronisation</strong>: signed events and audited conflicts, no silent overwrite.</li>
+        <li><strong>Security by design</strong>: server-side RBAC, reasoned override with before/after, immutable audit.</li>
+        <li><strong>Simple deployment</strong>: one server, PostgreSQL, HTTPS - no Docker or cluster.</li>
+        <li><strong>Verifiable</strong>: 568 tests, 566 passed, 2 skipped, 79.84% coverage, documentation delivered.</li>
+      </ul>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide">
+      <div class="eyebrow">What now?</div>
+      <h2>Your numbers. Your demo. Your decision.</h2>
+      <p class="statement">A framed pilot on your most profitable scope, measured with your indicators.</p>
+      <div class="grid-2 mt-4">
+        <div class="panel"><h3>Step 1</h3><p>Discuss your context: sites, volumes, priority pain points, hosting.</p></div>
+        <div class="panel"><h3>Step 2</h3><p>Demonstration on a dataset representative of your activity, then starting indicators.</p></div>
+        <div class="panel"><h3>Step 3</h3><p>Clear quote based on scope: sites, users, support.</p></div>
+        <div class="panel"><h3>Contact</h3><p class="mb-0"><a class="text-white" href="mailto:mezianeotk@gmail.com" data-contact-email data-subject="SCHAIN365 demo request"><span data-contact-email-label>mezianeotk@gmail.com</span></a><br><span class="text-white-50">Fast reply for any demo request.</span></p><p class="mb-0 mt-2"><a class="text-white" href="index-en.html#contact">Demo form</a><span data-channel-wrap="phone" hidden> · <a class="text-white" href="tel:" data-contact-phone><span data-contact-phone-label></span></a></span><span data-channel-wrap="whatsapp" hidden> · <a class="text-white" href="#" data-contact-whatsapp target="_blank" rel="noopener">WhatsApp</a></span></p></div>
+      </div>
+      <p class="text-white-50 mt-4 mb-0">Thank you - SCHAIN365 - Real data only.</p>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide">
+      <div class="eyebrow">Lots 1-3 · Operations</div>
+      <h2>From purchase order to invoice, with a continuous trail</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>PDA receiving</h3><p>PO -> PDA session -> validated official receipt. Scanning never writes stock.</p></div>
+        <div class="panel"><h3>3-way match</h3><p>PO / receipt / documentary invoice. Deviations need reason, approval and audit.</p></div>
+        <div class="panel"><h3>AP invoice</h3><p>Created from the PDA document and validated only after every check is cleared.</p></div>
+        <div class="panel"><h3>Guardrail</h3><p>No payment, no GL entry and no stock movement triggered by scanning.</p></div>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide">
+      <div class="eyebrow">Lots 4-5 · Real cost</div>
+      <h2>Import, landed costs and valuation</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Customs control</h3><p>Shipment -> submission -> clearance -> link to a validated receipt.</p></div>
+        <div class="panel"><h3>Allocation</h3><p>Duties, taxes and fees allocated proportionally across receipt lines.</p></div>
+        <div class="panel"><h3>Stock & COGS</h3><p>Unit value and cost of sales recalculated through a dedicated ledger.</p></div>
+        <div class="panel"><h3>Guardrail</h3><p>No physical movement, no GL entry and no payment generated by valuation.</p></div>
+      </div>
+    </section>
+
+    <!-- 19 -->
+    <section class="slide">
+      <div class="eyebrow">Lot 6 · Governance</div>
+      <h2>Documents, audit and certified BI</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Versioned DMS</h3><p>Every version is immutable, SHA-256 fingerprint and explicit ACL. Admin is read-only.</p></div>
+        <div class="panel"><h3>Investigation</h3><p>Timeline by object or user, isolated overrides and XLSX export matching filters.</p></div>
+        <div class="panel"><h3>Certified BI</h3><p>13 governed KPIs; no figure computed without a certified definition and lineage.</p></div>
+        <div class="panel"><h3>Guardrail</h3><p>The audit log is never rewritten and no metric is invented.</p></div>
+      </div>
+    </section>
+
+    <!-- 20 -->
+    <section class="slide">
+      <div class="eyebrow">Lot 7 · Finance</div>
+      <h2>GL / AR / AP: posting without paying</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Validated sources</h3><p>Invoices and explicitly recorded payments. Drafts and scans are excluded.</p></div>
+        <div class="panel"><h3>Idempotency</h3><p>One unique key per event, row locks, balanced entries and open fiscal period.</p></div>
+        <div class="panel"><h3>Dedicated right</h3><p>FINANCE/POST is not included in FULL: granted to ACCOUNTANT and SUPPLY CHAIN DIRECTION.</p></div>
+        <div class="panel"><h3>Guardrail</h3><p>Mandatory reason, GL_POSTING audit, configurable rules, no automatic payment.</p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="deck-hint no-print"><i class="bi bi-info-circle me-1"></i>Left/right arrows to navigate - Space - Print to export to PDF (one slide per page)</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

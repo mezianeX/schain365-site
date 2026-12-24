@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SCHAIN365 — présentation client en temps réel : 26 démonstrations, une par fonction ERP, avec minuteur, statuts et notes.">
+  <title>Démo temps réel — SCHAIN365</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' text-anchor='middle' fill='%23f2b134'%3ES%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <style>
+    .livebar { background:#0b1f3a; color:#fff; padding:.7rem 0; }
+    .livebar .pill { font-size:.74rem; font-weight:800; border-radius:2rem; padding:.25rem .65rem; background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.2); }
+    .livebar .pill.on { background:var(--brand-teal); border-color:var(--brand-teal); }
+    .slide.validated { border-color:var(--brand-teal) !important; box-shadow:0 0 0 2px rgba(15,157,143,.35); }
+    .slide .step-list { counter-reset:step; list-style:none; padding-left:0; margin-bottom:1rem; }
+    .slide .step-list li { position:relative; padding-left:2.3rem; margin-bottom:.55rem; font-size:1rem; }
+    .slide .step-list li:before { counter-increment:step; content:counter(step); position:absolute; left:0; top:.05rem; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--brand-gold); color:#0b1f3a; font-weight:900; display:grid; place-items:center; font-size:.8rem; }
+    .slide .guard { border-left:3px solid var(--brand-gold); }
+    .slide .expect { border-left:3px solid var(--brand-teal); }
+    .slide .demo-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0; }
+    .slide .demo-actions button { font-size:.8rem; border-radius:.4rem; }
+    .slide textarea.note { width:100%; min-height:3.2rem; font-size:.85rem; border-radius:.4rem; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.07); color:#fff; padding:.45rem .6rem; }
+    .slide textarea.note::placeholder { color:rgba(255,255,255,.45); }
+    .slide code { color:var(--brand-gold); }
+    .filter-btn { border:1px solid rgba(255,255,255,.3); color:#fff; background:transparent; border-radius:2rem; font-size:.72rem; padding:.25rem .6rem; }
+    .filter-btn.active { background:var(--brand-gold); border-color:var(--brand-gold); color:#0b1f3a; font-weight:800; }
+    @media print {
+      .no-print, .livebar, .deck-controls, .deck-hint { display:none !important; }
+      .slide { display:block !important; min-height:auto; page-break-after:always; }
+      .slide textarea.note { color:#000; background:#fff; border-color:#ccc; }
+    }
+  </style>
+</head>
+<body class="deck">
+
+<div class="deck-shell">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+    <a href="index.html" class="text-white text-decoration-none">
+      <span class="brand-mark">S365</span><strong>SCHAIN365</strong>
+      <span class="text-white-50 ms-2">· Démo temps réel</span>
+    </a>
+    <div class="d-flex gap-2 flex-wrap">
+      <a class="btn btn-outline-light btn-sm" href="demo-par-fonction.html"><i class="bi bi-list-ul me-1"></i>Par fonction</a>
+      <a class="btn btn-outline-light btn-sm" href="demo-guide.html"><i class="bi bi-check2-square me-1"></i>Guide commercial</a>
+      <a class="btn btn-outline-light btn-sm" href="presentation.html">Deck FR</a>
+      <button class="btn btn-outline-light btn-sm" type="button" data-fullscreen><i class="bi bi-fullscreen me-1"></i>Plein écran</button>
+      <button class="btn btn-brand btn-sm" type="button" data-print-deck><i class="bi bi-printer me-1"></i>Imprimer</button>
+    </div>
+  </div>
+
+  <div class="livebar no-print">
+    <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <label for="erpBase" class="small text-white-50 mb-0">ERP</label>
+        <input id="erpBase" class="form-control form-control-sm" style="width:15rem" value="http://127.0.0.1:8000" spellcheck="false">
+        <label for="companyName" class="small text-white-50 mb-0">Client</label>
+        <input id="companyName" class="form-control form-control-sm" style="width:13rem" value="Delta Distribution SARL" spellcheck="false">
+        <button class="filter-btn" type="button" id="timerToggle"><i class="bi bi-play-fill me-1"></i>Démarrer</button>
+        <button class="filter-btn" type="button" id="timerReset">Reset</button>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="pill" id="liveClock">--:--:--</span>
+        <span class="pill" id="liveTimer">00:00:00</span>
+        <span class="pill" id="liveStatus">0 / 26 validées</span>
+        <button class="filter-btn" type="button" id="exportNotes"><i class="bi bi-download me-1"></i>Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress no-print mt-2" style="height:5px;background:rgba(255,255,255,.14);border-radius:1rem">
+    <div class="progress-bar" data-deck-progress style="width:3%;background:var(--brand-gold)"></div>
+  </div>
+
+  <div class="deck-controls no-print mt-3">
+    <button type="button" data-slide-prev aria-label="Diapositive précédente"><i class="bi bi-chevron-left"></i></button>
+    <span class="deck-count"><span data-slide-current>1</span> / <span data-slide-total>30</span></span>
+    <button type="button" data-slide-next aria-label="Diapositive suivante"><i class="bi bi-chevron-right"></i></button>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 justify-content-center mb-3 no-print" id="domainFilters"></div>
+
+  <div data-deck>
+    <section class="slide active">
+      <div class="eyebrow">Présentation en direct · 2026</div>
+      <h1 style="font-size:clamp(2.6rem,7vw,5rem)">SCHAIN365</h1>
+      <p class="statement">26 démonstrations, une par fonction métier, sur un seul scénario d'entreprise.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <span class="tag" id="coverClient">Delta Distribution SARL</span>
+        <span class="tag">2 sites · Alger / Oran</span>
+        <span class="tag">Données réelles</span>
+        <span class="tag">Aucun faux bouton</span>
+      </div>
+      <p class="text-white-50 mt-5 mb-0">Flèches ← → pour avancer · le minuteur et les statuts restent visibles en haut.</p>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Comment conduire la démo</div>
+      <h2>Un fil unique, du fournisseur au journal comptable</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>1 · Cadrer</h3><p>Client, sites, volumes, contraintes. Le scénario par défaut est modifiable en haut de page.</p></div>
+        <div class="panel"><h3>2 · Montrer</h3><p>Chaque carte donne l'acteur, l'écran, les gestes, le résultat attendu et le garde-fou.</p></div>
+        <div class="panel"><h3>3 · Prouver</h3><p>Ouvrir l'ERP réel via le bouton de la carte. Cocher la démo validée, ajouter une note client.</p></div>
+        <div class="panel"><h3>4 · Conclure</h3><p>Exporter les notes, partager la décision suivante : périmètre, sites, utilisateurs, hébergement.</p></div>
+      </div>
+      <p class="text-white-50 mt-4 mb-0">La numérotation des démos correspond au parcours métier réel, pas à une liste de modules isolés.</p>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Schéma métier</div>
+      <h2>Commande client → réception du produit fini</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>1 · Commander</h3><p>Commande et lignes : produit fini, quantité, prix net et remise figés. Aucun stock touché.</p></div>
+        <div class="panel"><h3>2 · Engager</h3><p>Validation, contrôle crédit, disponibilité réelle : réservation de stock ou reliquat à produire.</p></div>
+        <div class="panel"><h3>3 · Produire</h3><p>Ordre de fabrication, consommations, sortie production, lot fini et libération après contrôle conforme.</p></div>
+        <div class="panel"><h3>4 · Livrer</h3><p>Bon de livraison BL : mouvements de sortie de stock, puis expédition avec transporteur et suivi.</p></div>
+        <div class="panel"><h3>5 · Réceptionner</h3><p>Preuve POD / BL signé, motif audité et statut LIVRE. Ni stock, ni facture, ni paiement créés ici.</p></div>
+      </div>
+      <p class="text-white-50 mt-4 mb-0">Garde-fou : le stock bouge au bon de livraison, jamais à la commande ; la réception client ne modifie ni le stock ni la facture.</p>
+    </section>
+
+    <div id="demoSlides"></div>
+
+    <section class="slide">
+      <div class="eyebrow">Conclusion</div>
+      <h2>Décisions à valider avec le client</h2>
+      <div class="grid-2">
+        <div class="panel"><h3>Périmètre</h3><p>Sites, magasins, utilisateurs, rôles, modules prioritaires et volumes.</p></div>
+        <div class="panel"><h3>Intégration</h3><p>Référentiels d'origine, douane, transporteurs, plan comptable et journaux.</p></div>
+        <div class="panel"><h3>Exploitation</h3><p>Hébergement, PostgreSQL, HTTPS, sauvegardes, support et rejeu PostgreSQL du verrou palette.</p></div>
+        <div class="panel"><h3>Prochaine étape</h3><p>Environnement d'évaluation sur données représentatives, puis chiffrage clair.</p></div>
+      </div>
+      <p class="text-white-50 mt-4 mb-0">Merci — SCHAIN365 · Données réelles uniquement.</p>
+    </section>
+  </div>
+
+  <p class="deck-hint no-print"><i class="bi bi-info-circle me-1"></i>Flèches ← → · Espace · filtres par domaine · le bouton « Ouvrir l'écran » utilise l'URL ERP saisie en haut.</p>
+</div>
+
+<script src="assets/js/demo-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var demos = window.SCHAIN365_DEMOS || [];
+  var host = document.getElementById("demoSlides");
+  var VALID_KEY = "s365_live_validated";
+  var NOTE_KEY = "s365_live_notes";
+
+  function readStore(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || "") || fallback; }
+    catch (e) { return fallback; }
+  }
+  var validated = readStore(VALID_KEY, {});
+  var notes = readStore(NOTE_KEY, {});
+
+  function esc(value) {
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function slideMarkup(demo, index) {
+    var isDone = !!validated[demo.id];
+    var note = notes[demo.id] || "";
+    var steps = demo.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+    return '' +
+      '<section class="slide' + (isDone ? ' validated' : '') + '" data-domain="' + esc(demo.domain) + '" data-demo="' + esc(demo.id) + '">' +
+        '<div class="eyebrow">Démo ' + String(index + 1).padStart(2, "0") + ' · ' + esc(demo.domain) + ' · ' + esc(demo.duration) + '</div>' +
+        '<h2>' + esc(demo.title) + '</h2>' +
+        '<div class="grid-2">' +
+          '<div class="panel"><h3>Acteur</h3><p>' + esc(demo.actor) + '</p></div>' +
+          '<div class="panel"><h3>Écran ERP</h3><p><code>' + esc(demo.route) + '</code></p></div>' +
+        '</div>' +
+        '<ol class="step-list mt-4">' + steps + '</ol>' +
+        '<div class="grid-2">' +
+          '<div class="panel expect"><h3>Résultat attendu</h3><p>' + esc(demo.expect) + '</p></div>' +
+          '<div class="panel guard"><h3>Garde-fou à montrer</h3><p>' + esc(demo.guard) + '</p></div>' +
+        '</div>' +
+        '<div class="demo-actions no-print">' +
+          '<button type="button" class="btn btn-sm btn-brand" data-open="' + esc(demo.route) + '"><i class="bi bi-box-arrow-up-right me-1"></i>' + esc(demo.linkLabel) + '</button>' +
+          '<button type="button" class="btn btn-sm ' + (isDone ? 'btn-success' : 'btn-outline-light') + '" data-validate="' + esc(demo.id) + '"><i class="bi bi-check2-circle me-1"></i>' + (isDone ? 'Validée' : 'Marquer validée') + '</button>' +
+          '<button type="button" class="btn btn-sm btn-outline-light" data-copy="' + esc(demo.route) + '"><i class="bi bi-clipboard me-1"></i>Copier l’URL</button>' +
+        '</div>' +
+        '<textarea class="note no-print" data-note="' + esc(demo.id) + '" placeholder="Note client / observation à exporter...">' + esc(note) + '</textarea>' +
+      '</section>';
+  }
+
+  host.innerHTML = demos.map(slideMarkup).join("");
+
+  var company = document.getElementById("companyName");
+  var erpBase = document.getElementById("erpBase");
+  try {
+    company.value = localStorage.getItem("s365_live_company") || company.value;
+    erpBase.value = localStorage.getItem("s365_live_erp") || erpBase.value;
+  } catch (e) {}
+  document.getElementById("coverClient").textContent = company.value;
+  company.addEventListener("input", function () {
+    document.getElementById("coverClient").textContent = company.value;
+    try { localStorage.setItem("s365_live_company", company.value); } catch (e) {}
+  });
+  erpBase.addEventListener("input", function () {
+    try { localStorage.setItem("s365_live_erp", erpBase.value); } catch (e) {}
+  });
+
+  function fullUrl(route) {
+    return erpBase.value.replace(/\/$/, "") + route;
+  }
+
+  document.addEventListener("click", function (e) {
+    var open = e.target.closest("[data-open]");
+    if (open) { window.open(fullUrl(open.getAttribute("data-open")), "_blank", "noopener"); return; }
+    var copy = e.target.closest("[data-copy]");
+    if (copy) {
+      var url = fullUrl(copy.getAttribute("data-copy"));
+      if (navigator.clipboard) { navigator.clipboard.writeText(url).catch(function () {}); }
+      copy.title = url;
+      return;
+    }
+    var validate = e.target.closest("[data-validate]");
+    if (validate) {
+      var id = validate.getAttribute("data-validate");
+      validated[id] = !validated[id];
+      try { localStorage.setItem(VALID_KEY, JSON.stringify(validated)); } catch (err) {}
+      var slide = validate.closest(".slide");
+      slide.classList.toggle("validated", !!validated[id]);
+      validate.classList.toggle("btn-success", !!validated[id]);
+      validate.classList.toggle("btn-outline-light", !validated[id]);
+      validate.innerHTML = '<i class="bi bi-check2-circle me-1"></i>' + (validated[id] ? "Validée" : "Marquer validée");
+      updateStatus();
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    var area = e.target.closest("[data-note]");
+    if (!area) return;
+    notes[area.getAttribute("data-note")] = area.value;
+    try { localStorage.setItem(NOTE_KEY, JSON.stringify(notes)); } catch (err) {}
+  });
+
+  var domains = [];
+  demos.forEach(function (d) { if (domains.indexOf(d.domain) < 0) domains.push(d.domain); });
+  var filters = document.getElementById("domainFilters");
+  filters.innerHTML = '<button type="button" class="filter-btn active" data-domain-filter="Tous">Tous</button>' +
+    domains.map(function (d) { return '<button type="button" class="filter-btn" data-domain-filter="' + esc(d) + '">' + esc(d) + '</button>'; }).join("");
+
+  function jumpTo(slide) {
+    var all = Array.prototype.slice.call(document.querySelectorAll("[data-deck] .slide"));
+    var target = all.indexOf(slide);
+    var current = all.findIndex(function (s) { return s.classList.contains("active"); });
+    var button = document.querySelector(target > current ? "[data-slide-next]" : "[data-slide-prev]");
+    if (!button) return;
+    for (var i = 0; i < Math.abs(target - current); i++) { button.click(); }
+  }
+
+  filters.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-domain-filter]");
+    if (!btn) return;
+    filters.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    var domain = btn.getAttribute("data-domain-filter");
+    if (domain === "Tous") { jumpTo(document.querySelector("[data-deck] .slide")); return; }
+    var match = document.querySelector('[data-deck] .slide[data-domain="' + domain + '"]');
+    if (match) jumpTo(match);
+  });
+
+  var clockEl = document.getElementById("liveClock");
+  var timerEl = document.getElementById("liveTimer");
+  var statusEl = document.getElementById("liveStatus");
+  var toggle = document.getElementById("timerToggle");
+  var reset = document.getElementById("timerReset");
+  var running = false;
+  var seconds = 0;
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function fmt(s) { return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60); }
+
+  setInterval(function () {
+    try {
+      clockEl.textContent = new Intl.DateTimeFormat("fr-FR", {
+        timeZone: "Africa/Algiers", hour: "2-digit", minute: "2-digit", second: "2-digit"
+      }).format(new Date());
+    } catch (e) { clockEl.textContent = new Date().toLocaleTimeString("fr-FR"); }
+    if (running) { seconds += 1; timerEl.textContent = fmt(seconds); }
+    updateStatus();
+  }, 1000);
+
+  toggle.addEventListener("click", function () {
+    running = !running;
+    toggle.innerHTML = running ? '<i class="bi bi-pause-fill me-1"></i>Pause' : '<i class="bi bi-play-fill me-1"></i>Reprendre';
+  });
+  reset.addEventListener("click", function () { running = false; seconds = 0; timerEl.textContent = "00:00:00"; toggle.innerHTML = '<i class="bi bi-play-fill me-1"></i>Démarrer'; });
+
+  function updateStatus() {
+    var active = document.querySelector("[data-deck] .slide.active");
+    var total = demos.length;
+    var done = demos.filter(function (d) { return !!validated[d.id]; }).length;
+    statusEl.textContent = done + " / " + total + " validées" + (active && active.getAttribute("data-demo") ? " · " + active.getAttribute("data-domain") : "");
+  }
+  updateStatus();
+
+  document.getElementById("exportNotes").addEventListener("click", function () {
+    var lines = ["SCHAIN365 — notes de démonstration", "Client : " + company.value, "ERP : " + erpBase.value, "Durée : " + timerEl.textContent, ""];
+    demos.forEach(function (d) {
+      lines.push("[" + (validated[d.id] ? "X" : " ") + "] " + d.title + " (" + d.domain + ")");
+      if (notes[d.id]) { lines.push("    " + notes[d.id].replace(/\n/g, "\n    ")); }
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "SCHAIN365_notes_demo.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+})();
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
