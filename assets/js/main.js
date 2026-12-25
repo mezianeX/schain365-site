@@ -227,9 +227,14 @@
   function initPlanPrefill() {
     var form = document.querySelector("[data-lead-form]");
     if (!form) return;
+    var message = form.querySelector('[name="message"]');
+    var params = new URLSearchParams(window.location.search);
+    var requestedPlan = (params.get(isEn ? "offer" : "offre") || "").trim().slice(0, 80);
+    if (message && requestedPlan && !message.value.trim()) {
+      message.value = (isEn ? "Offer of interest: " : "Offre souhaitée : ") + requestedPlan;
+    }
     document.querySelectorAll("[data-plan]").forEach(function (link) {
       link.addEventListener("click", function () {
-        var message = form.querySelector('[name="message"]');
         var plan = link.getAttribute("data-plan");
         if (message && plan && !message.value.trim()) {
           message.value = (isEn ? "Offer of interest: " : "Offre souhaitée : ") + plan;

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SCHAIN365 — étude de cas / pilote illustratif : réception, stock, MRP et pilotage dans l'ERP de démonstration. Captures réelles, résultats qualitatifs, aucun chiffre inventé.">
+  <title>Étude de cas / pilote — SCHAIN365</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f9d8f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#top">
+      <span class="brand-mark">S365</span> SCHAIN365
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+            aria-controls="navMain" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#contexte">Contexte</a></li>
+        <li class="nav-item"><a class="nav-link" href="#preuves">Captures</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resultats">Résultats</a></li>
+        <li class="nav-item"><a class="nav-link" href="#deroule">Déroulé</a></li>
+        <li class="nav-item"><a class="nav-link" href="etude-de-cas-en.html" aria-label="English version">EN</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-outline-brand btn-sm" href="presentation.html">
+          <i class="bi bi-easel2 me-1"></i>Présentation</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm" href="index.html?offre=Pilote%20payant#contact">
+          <i class="bi bi-flag me-1"></i>Cadrer un pilote</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero section-navy" id="top">
+  <div class="container">
+    <div class="eyebrow">Étude de cas / pilote · Scénario illustratif</div>
+    <h1>Un pilote cadré, du bon de réception au tableau de bord.</h1>
+    <p class="lead">
+      Comment une PME industrielle multi-sites peut valider SCHAIN365 sur un périmètre réduit :
+      réception, stock, MRP et pilotage. Un scénario illustratif construit sur l'ERP de démonstration,
+      avec des captures réelles et des résultats volontairement qualitatifs.
+    </p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <span class="tag">Scénario illustratif</span>
+      <span class="tag">Données fictives de démo</span>
+      <span class="tag">Captures réelles de l'ERP</span>
+      <span class="tag">Aucun chiffre inventé</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-brand" href="index.html?offre=Pilote%20payant#contact"><i class="bi bi-flag me-1"></i>Cadrer mon pilote</a>
+      <a class="btn btn-outline-brand" href="#preuves">Voir les captures et le déroulé</a>
+    </div>
+  </div>
+</header>
+
+<section class="pt-4 pb-0">
+  <div class="container">
+    <div class="honest-note" role="note">
+      <strong>Ceci n'est pas le témoignage d'un client réel.</strong>
+      Cette page présente un scénario pilote illustratif, bâti sur les données fictives de l'environnement
+      de démonstration SCHAIN365. Les captures d'écran sont réelles et ont été prises dans cet ERP de démonstration.
+      Nous n'attribuons à ce scénario aucun pourcentage de gain, aucune économie chiffrée et aucun délai promis :
+      les seuls montants ou quantités visibles dans les captures appartiennent au jeu de données de démo.
+    </div>
+  </div>
+</section>
+
+<section id="contexte">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-7">
+        <div class="eyebrow">Le point de départ</div>
+        <h2>Une PME industrielle multi-sites, des données dispersées.</h2>
+        <p>
+          Imaginons une PME qui achète des matières premières, fabrique des produits finis et les vend depuis
+          plusieurs sites. Chaque équipe tient ses propres tableurs : les commandes fournisseurs dans un fichier,
+          les réceptions dans un autre, les mouvements de stock au magasin et les besoins de production dans
+          un calcul refait à la main. Les chiffres circulent, mais plus personne ne peut dire avec certitude
+          quel stock est réellement disponible, ni ce qui a été livré.
+        </p>
+        <p>
+          Le pilote ne cherche pas à tout remplacer d'un coup. Il retient un périmètre lisible et un fil de bout en
+          bout : une commande fournisseur, sa réception, le stock qui en découle, un calcul des besoins, puis
+          un indicateur de pilotage. L'objectif est de vérifier sur des données représentatives que chaque chiffre
+          affiché se relie à un fait enregistré et que chaque équipe travaille sur la même vérité.
+        </p>
+        <div class="honest-note mt-4">
+          <strong>Ce que le pilote valide :</strong> la cohérence du fil opérationnel et la qualité de la preuve,
+          pas une promesse commerciale. Les décisions de déploiement se prennent sur le bilan du pilote, à périmètre égal.
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="case-step">
+          <div class="eyebrow">Cadre du pilote type</div>
+          <h3>Un périmètre lisible, un fil de bout en bout</h3>
+          <dl class="row small mb-0 mt-3">
+            <dt class="col-5 text-secondary fw-semibold">Périmètre</dt>
+            <dd class="col-7">Un site et un flux prioritaire : achats → réception → stock → MRP → reporting.</dd>
+            <dt class="col-5 text-secondary fw-semibold">Données</dt>
+            <dd class="col-7">Données fictives de démonstration : plusieurs sites, articles, lots, commandes fournisseurs et ordres de fabrication.</dd>
+            <dt class="col-5 text-secondary fw-semibold">Preuve attendue</dt>
+            <dd class="col-7">Chaque écran se relie à un document, un mouvement ou un calcul tracé.</dd>
+            <dt class="col-5 text-secondary fw-semibold">Décision</dt>
+            <dd class="col-7">Bilan qualitatif et critères go / no-go fixés avant le démarrage.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="preuves">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">Dans l'ERP</div>
+      <h2>Le fil complet, capturé dans l'ERP de démonstration.</h2>
+      <p class="lead mx-auto" style="max-width:860px">
+        Captures prises le 26/12/2026. Les identifiants visibles — commande PO-2026-00125, réception BR-2026-00048,
+        calcul MRP-000001 — appartiennent aux données fictives de la base de démonstration. Cliquez pour agrandir.
+      </p>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6">
+        <a class="capture-card" href="assets/img/captures/reception-enregistree.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/reception-enregistree.jpg" width="1440" height="900" loading="lazy" alt="Écran Commande fournisseur de l'ERP SCHAIN365 : lignes commandées et réception BR-2026-00048 enregistrée avec lot et conformité">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-clipboard-check"></i>1 · Réception — le document et son fait</span>
+            <span class="capture-caption">La commande fournisseur PO-2026-00125 est suivie jusqu'à la réception BR-2026-00048, avec lot et conformité. Une fois validée, la réception crée le mouvement de stock réel au coût de la commande : le document et le stock racontent la même histoire.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Agrandir la capture</span>
+          </span>
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <a class="capture-card" href="assets/img/captures/stock-soldes.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/stock-soldes.jpg" width="1440" height="900" loading="lazy" alt="Écran Soldes de stock de l'ERP SCHAIN365 : quantités physique, réservée, bloquée, en transit et disponible par site, magasin et lot">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-box-seam"></i>2 · Stock — le solde calculé, pas déclaré</span>
+            <span class="capture-caption">Le solde met en regard physique, réservé, bloqué, en transit et disponible par site, magasin et lot. Le disponible n'est pas un chiffre saisi : il découle des mouvements signés et des réservations.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Agrandir la capture</span>
+          </span>
+        </a>
+      </div>
+      <div class="col-12">
+        <a class="capture-card" href="assets/img/captures/mrp-calculs.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/mrp-calculs.jpg" width="1440" height="430" loading="lazy" alt="Écran Calculs MRP de l'ERP SCHAIN365 : calcul MRP-000001 validé pour janvier 2026 sur le site SITE-01 avec 5 lignes">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-diagram-3"></i>3 · MRP — les besoins recalculés</span>
+            <span class="capture-caption">MRP-000001 « MRP janvier 2026 » propose les besoins sur le site SITE-01 à partir des commandes, ordres de fabrication, stocks et achats en cours. Le calcul est un instantané daté, proposé à la confirmation : aucune commande n'est lancée dans le dos des équipes.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Agrandir la capture</span>
+          </span>
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <a class="capture-card" href="assets/img/captures/pilotage-reporting.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/pilotage-reporting.jpg" width="1440" height="900" loading="lazy" alt="Écran Reporting et KPI de l'ERP SCHAIN365 : mouvements de stock, achats, ventes, production et qualité calculés sur les données enregistrées">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-bar-chart-line"></i>4 · Reporting — des KPI reliés aux données</span>
+            <span class="capture-caption">Le reporting agrège mouvements de stock, achats, ventes, production et qualité selon le périmètre autorisé. Pas de chiffre décoratif : les indicateurs sont calculés sur les données enregistrées.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Agrandir la capture</span>
+          </span>
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <a class="capture-card" href="assets/img/captures/pilotage-tableau-de-bord.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/pilotage-tableau-de-bord.jpg" width="1440" height="900" loading="lazy" alt="Écran Tableau de bord de l'ERP SCHAIN365 : compteurs réels filtrés par périmètre et activité récente d'audit">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-speedometer2"></i>5 · Tableau de bord — la vue d'ensemble</span>
+            <span class="capture-caption">Compteurs filtrés par site et activité récente d'audit : la direction voit le même périmètre que les équipes, sans ressaisie intermédiaire.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Agrandir la capture</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resultats">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <div class="eyebrow">Résultats et mesure</div>
+        <h2>Ce que le pilote démontre — sans inventer de gain.</h2>
+        <p class="lead">
+          Un pilote crédible ne se juge pas sur un pourcentage marketing, mais sur des indicateurs relevés avant
+          et après, à périmètre et activité comparables.
+        </p>
+        <div class="honest-note">
+          <strong>Rien n'est pré-rempli.</strong> Les indicateurs ci-contre seront renseignés avec vos données
+          au cadrage, puis mesurés pendant le pilote. Aucun résultat ne peut être garanti avant la mesure.
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="table-responsive">
+          <table class="table metric-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Indicateur à suivre</th>
+                <th scope="col">Ce que l'on compare avant / après</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ruptures matières</td>
+                <td>Nombre et criticité des ruptures sur le périmètre retenu, avant et après le pilote.</td>
+              </tr>
+              <tr>
+                <td>Stock immobilisé</td>
+                <td>Quantités et valeur immobilisées au-delà du besoin réel d'activité.</td>
+              </tr>
+              <tr>
+                <td>Écarts d'inventaire</td>
+                <td>Écart entre le stock théorique et le stock physique constaté.</td>
+              </tr>
+              <tr>
+                <td>Délai de mise à disposition</td>
+                <td>Temps entre la réception physique et la disponibilité réelle dans l'ERP.</td>
+              </tr>
+              <tr>
+                <td>Fiabilité des besoins</td>
+                <td>Écart entre les propositions du MRP et les décisions retenues par les équipes.</td>
+              </tr>
+              <tr>
+                <td>Délai de reporting</td>
+                <td>Temps nécessaire pour obtenir un indicateur consolidé et vérifiable.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-secondary mt-3 mb-0">
+          La méthode est volontairement simple : relever la ligne de départ avant le pilote, comparer à activité
+          comparable, documenter les écarts et les décisions. Le bilan est écrit et partagé.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-3">
+      <div class="col-lg-6">
+        <div class="result-panel">
+          <h3><i class="bi bi-check2-circle text-success me-1"></i>Constaté sur la démonstration</h3>
+          <ul>
+            <li><strong>Réception → stock :</strong> une réception validée crée le mouvement de stock attendu, au coût de la commande.</li>
+            <li><strong>Stock :</strong> les soldes se lisent depuis les mouvements et les réservations, sans tableur parallèle.</li>
+            <li><strong>MRP :</strong> le calcul des besoins est daté, tracé et soumis à confirmation avant toute décision.</li>
+            <li><strong>Pilotage :</strong> les indicateurs sont recalculés depuis les données enregistrées et le périmètre autorisé.</li>
+            <li><strong>Audit :</strong> les opérations sensibles laissent une trace consultable.</li>
+          </ul>
+          <p class="small text-secondary mb-0">Comportements observés dans l'ERP de démonstration. Ce ne sont pas des résultats économiques mesurés chez un client.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="result-panel no-claims">
+          <h3><i class="bi bi-shield-exclamation text-warning me-1"></i>Ce que nous ne promettons pas</h3>
+          <ul>
+            <li><strong>Pas de pourcentage de gain générique</strong> ni de retour sur investissement pré-rempli.</li>
+            <li><strong>Pas de témoignage client inventé</strong> : ce document est un scénario illustratif.</li>
+            <li><strong>Pas de prix affiché sans périmètre</strong> : pilote, abonnement et mise en œuvre sont chiffrés séparément après cadrage.</li>
+            <li><strong>Pas de synchronisation Excel temps réel</strong> : les imports XLSX sont pris en charge, pas un tableur vivant.</li>
+            <li><strong>Pas de données client réelles dans la démo</strong> : uniquement des données fictives de démonstration.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="deroule">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">Déroulé</div>
+      <h2>Un pilote en quatre temps, avec des livrables clairs.</h2>
+      <p class="lead mx-auto" style="max-width:820px">
+        Le calendrier et le forfait sont fixés au cadrage, après avoir vérifié le périmètre et la disponibilité
+        des données. Aucun déploiement plus large n'est engagé automatiquement.
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-3">
+        <div class="case-step">
+          <div class="step-kicker">1</div>
+          <h3>Cadrer</h3>
+          <p>Choisir un site, un magasin ou une famille d'articles, un flux prioritaire et les utilisateurs clés.</p>
+          <ul>
+            <li>Indicateurs de départ et méthode de mesure</li>
+            <li>Critères go / no-go écrits</li>
+            <li>Disponibilité des données et des équipes</li>
+          </ul>
+          <div class="deliverable"><strong>Livrable :</strong> note de cadrage validée.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-3">
+        <div class="case-step">
+          <div class="step-kicker">2</div>
+          <h3>Mettre en route</h3>
+          <p>Installer SCHAIN365 sur des données représentatives, reprendre les référentiels utiles et paramétrer le périmètre.</p>
+          <ul>
+            <li>Sites, entrepôts, rôles et droits</li>
+            <li>Imports XLSX des référentiels et stocks d'ouverture</li>
+            <li>Contrôles de cohérence avant le démarrage</li>
+          </ul>
+          <div class="deliverable"><strong>Livrable :</strong> environnement prêt et jeu de données validé.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-3">
+        <div class="case-step">
+          <div class="step-kicker">3</div>
+          <h3>Dérouler le fil</h3>
+          <p>Faire vivre réception → stock → MRP → pilotage avec les utilisateurs, dans l'ERP et non dans une maquette.</p>
+          <ul>
+            <li>Réception d'une commande et contrôle du mouvement créé</li>
+            <li>Lecture des soldes, alertes et réservations</li>
+            <li>Calcul MRP puis lecture des indicateurs</li>
+          </ul>
+          <div class="deliverable"><strong>Livrable :</strong> scénario rejoué et points ouverts documentés.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-3">
+        <div class="case-step">
+          <div class="step-kicker">4</div>
+          <h3>Mesurer et décider</h3>
+          <p>Relever les indicateurs à périmètre égal, comparer au point de départ et décider de la suite.</p>
+          <ul>
+            <li>Bilan écrit avec faits, écarts et limites</li>
+            <li>Estimation du déploiement suivant</li>
+            <li>Décision go / no-go partagée</li>
+          </ul>
+          <div class="deliverable"><strong>Livrable :</strong> bilan du pilote et décision formalisée.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-navy">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-8">
+        <div class="eyebrow">Prochaine étape</div>
+        <h2>Et sur votre périmètre, que verrait-on ?</h2>
+        <p class="lead mb-0">
+          Décrivez votre flux prioritaire, vos sites et les indicateurs que vous suivez aujourd'hui. Nous revenons
+          avec un cadre de pilote, un forfait et un calendrier à valider — sans engagement de déploiement.
+        </p>
+      </div>
+      <div class="col-lg-4 d-flex flex-column gap-2">
+        <a class="btn btn-brand btn-lg" href="index.html?offre=Pilote%20payant#contact"><i class="bi bi-flag me-1"></i>Cadrer un pilote</a>
+        <a class="btn btn-outline-brand btn-lg" href="index.html#tarifs">Voir les modes d'engagement</a>
+      </div>
+    </div>
+    <p class="small text-white-50 mt-4 mb-0">
+      Vous préférez voir l'ERP d'abord ? <a class="text-white" href="presentation.html">Ouvrir la présentation</a>
+      ou <a class="text-white" href="index.html#preuves">parcourir les captures sur la page d'accueil</a>.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-brand"><span class="brand-mark">S365</span> SCHAIN365</div>
+        <p class="mb-0">L'ERP multi-sites simple pour PME. Stock, achats, production, ventes et finance sur une seule plateforme.</p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white">Découvrir</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="index.html#solution">Le coût de l'inaction</a></li>
+          <li><a href="index.html#preuves">Preuves</a></li>
+          <li><a href="index.html#tarifs">Modes d'engagement</a></li>
+          <li><a href="presentation.html">Présentation client</a></li>
+          <li><a href="etude-de-cas-en.html">English version</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white">Contact</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="mailto:mezianeotk@gmail.com" data-contact-email data-subject="Demande de démo SCHAIN365"><i class="bi bi-envelope me-1"></i><span data-contact-email-label>mezianeotk@gmail.com</span></a></li>
+          <li data-channel-wrap="phone" hidden><a href="tel:" data-contact-phone><i class="bi bi-telephone me-1"></i><span data-contact-phone-label></span></a></li>
+          <li data-channel-wrap="whatsapp" hidden><a href="#" data-contact-whatsapp target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>WhatsApp Business</a></li>
+          <li><a href="index.html#contact"><i class="bi bi-calendar-check me-1"></i>Réserver ma démo</a></li>
+          <li><a href="presentation.html"><i class="bi bi-easel2 me-1"></i>Voir la présentation</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 small">
+      <span>© <span data-year></span> SCHAIN365. Tous droits réservés.</span>
+      <span>Déploiement simple · Sans Docker · Données réelles uniquement.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="contact-dock no-print" data-contact-dock hidden aria-label="Contact rapide">
+  <a class="contact-dock-btn" data-channel-wrap="phone" data-contact-phone href="tel:" aria-label="Appeler SCHAIN365"><i class="bi bi-telephone-fill"></i></a>
+  <a class="contact-dock-btn contact-dock-wa" data-channel-wrap="whatsapp" data-contact-whatsapp href="#" target="_blank" rel="noopener" aria-label="WhatsApp SCHAIN365"><i class="bi bi-whatsapp"></i></a>
+  <a class="contact-dock-btn" href="mailto:mezianeotk@gmail.com" data-contact-email data-subject="Demande de démo SCHAIN365" aria-label="Écrire à SCHAIN365"><i class="bi bi-envelope-fill"></i></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SCHAIN365 — illustrative case study / pilot: receiving, stock, MRP and reporting in the demo ERP. Real screenshots, qualitative outcomes, no invented figures.">
+  <title>Case study / pilot — SCHAIN365</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f9d8f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#top">
+      <span class="brand-mark">S365</span> SCHAIN365
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+            aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#contexte">Context</a></li>
+        <li class="nav-item"><a class="nav-link" href="#preuves">Screenshots</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resultats">Outcomes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#deroule">Steps</a></li>
+        <li class="nav-item"><a class="nav-link" href="etude-de-cas.html" aria-label="Version française">FR</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-outline-brand btn-sm" href="presentation-en.html">
+          <i class="bi bi-easel2 me-1"></i>Presentation</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm" href="index-en.html?offer=Paid%20pilot#contact">
+          <i class="bi bi-flag me-1"></i>Scope a pilot</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero section-navy" id="top">
+  <div class="container">
+    <div class="eyebrow">Case study / pilot · Illustrative scenario</div>
+    <h1>A scoped pilot, from the first goods receipt to the dashboard.</h1>
+    <p class="lead">
+      How a multi-site industrial SME can validate SCHAIN365 on a reduced scope: receiving, stock, MRP and
+      reporting. An illustrative scenario built on the demo ERP, with real screenshots and deliberately
+      qualitative outcomes.
+    </p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <span class="tag">Illustrative scenario</span>
+      <span class="tag">Fictional demo data</span>
+      <span class="tag">Real ERP screenshots</span>
+      <span class="tag">No invented figures</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-brand" href="index-en.html?offer=Paid%20pilot#contact"><i class="bi bi-flag me-1"></i>Scope my pilot</a>
+      <a class="btn btn-outline-brand" href="#preuves">See screenshots and steps</a>
+    </div>
+  </div>
+</header>
+
+<section class="pt-4 pb-0">
+  <div class="container">
+    <div class="honest-note" role="note">
+      <strong>This is not a real customer testimonial.</strong>
+      This page presents an illustrative pilot scenario built on the fictional data of the SCHAIN365 demo
+      environment. The screenshots are real and were taken in that demo ERP. We do not attach any gain percentage,
+      quantified saving or promised lead time to this scenario: any amount or quantity visible in the screenshots
+      belongs to the demo dataset.
+    </div>
+  </div>
+</section>
+
+<section id="contexte">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-7">
+        <div class="eyebrow">Starting point</div>
+        <h2>A multi-site industrial SME with scattered data.</h2>
+        <p>
+          Picture an SME that buys raw materials, manufactures finished goods and sells them from several
+          sites. Each team keeps its own spreadsheets: purchase orders in one file, receipts in another,
+          warehouse movements at the shop floor and production requirements in a hand-built calculation.
+          Numbers circulate, but nobody can say with certainty what stock is truly available or what was
+          actually delivered.
+        </p>
+        <p>
+          The pilot does not try to replace everything at once. It selects a readable scope and an end-to-end
+          thread: a supplier order, its receipt, the resulting stock, a requirements calculation and then a
+          management indicator. The goal is to check on representative data that every displayed figure can be
+          traced to a recorded fact, and that every team works from the same truth.
+        </p>
+        <div class="honest-note mt-4">
+          <strong>What the pilot validates:</strong> the consistency of the operational thread and the quality of
+          the evidence, not a sales promise. Rollout decisions are made on the pilot review, like for like.
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="case-step">
+          <div class="eyebrow">Typical pilot frame</div>
+          <h3>A readable scope, one end-to-end thread</h3>
+          <dl class="row small mb-0 mt-3">
+            <dt class="col-5 text-secondary fw-semibold">Scope</dt>
+            <dd class="col-7">One site and one priority flow: purchasing → receiving → stock → MRP → reporting.</dd>
+            <dt class="col-5 text-secondary fw-semibold">Data</dt>
+            <dd class="col-7">Fictional demo data: several sites, items, lots, purchase orders and manufacturing orders.</dd>
+            <dt class="col-5 text-secondary fw-semibold">Expected evidence</dt>
+            <dd class="col-7">Every screen links to a document, a movement or a traced calculation.</dd>
+            <dt class="col-5 text-secondary fw-semibold">Decision</dt>
+            <dd class="col-7">Qualitative review and go / no-go criteria agreed before kick-off.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="preuves">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">Inside the ERP</div>
+      <h2>The complete thread, captured in the demo ERP.</h2>
+      <p class="lead mx-auto" style="max-width:860px">
+        Screenshots taken on 26/12/2026. The visible references — order PO-2026-00125, receipt BR-2026-00048,
+        MRP run MRP-000001 — belong to the fictional demo database. Click to enlarge.
+      </p>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6">
+        <a class="capture-card" href="assets/img/captures/reception-enregistree.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/reception-enregistree.jpg" width="1440" height="900" loading="lazy" alt="Supplier order screen in the SCHAIN365 ERP: ordered lines and receipt BR-2026-00048 recorded with lot and conformity">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-clipboard-check"></i>1 · Receiving — the document and its fact</span>
+            <span class="capture-caption">Supplier order PO-2026-00125 is followed through to receipt BR-2026-00048, with lot and conformity. Once validated, the receipt creates the real stock movement at the order cost: the document and the stock tell the same story.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Enlarge screenshot</span>
+          </span>
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <a class="capture-card" href="assets/img/captures/stock-soldes.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/stock-soldes.jpg" width="1440" height="900" loading="lazy" alt="Stock balances screen in the SCHAIN365 ERP: physical, reserved, blocked, in-transit and available quantities per site, warehouse and lot">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-box-seam"></i>2 · Stock — calculated, not declared</span>
+            <span class="capture-caption">Balances show physical, reserved, blocked, in-transit and available quantities per site, warehouse and lot. Available quantity is not typed in: it derives from signed movements and reservations.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Enlarge screenshot</span>
+          </span>
+        </a>
+      </div>
+      <div class="col-12">
+        <a class="capture-card" href="assets/img/captures/mrp-calculs.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/mrp-calculs.jpg" width="1440" height="430" loading="lazy" alt="MRP calculations screen in the SCHAIN365 ERP: validated MRP-000001 run for January 2026 on site SITE-01 with 5 lines">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-diagram-3"></i>3 · MRP — requirements recalculated</span>
+            <span class="capture-caption">MRP-000001 “MRP janvier 2026” proposes requirements for site SITE-01 from orders, manufacturing orders, stock and open purchases. The calculation is a dated snapshot proposed for confirmation: no order is launched behind the teams' backs.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Enlarge screenshot</span>
+          </span>
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <a class="capture-card" href="assets/img/captures/pilotage-reporting.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/pilotage-reporting.jpg" width="1440" height="900" loading="lazy" alt="Reporting and KPI screen in the SCHAIN365 ERP: stock movements, purchasing, sales, production and quality calculated from recorded data">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-bar-chart-line"></i>4 · Reporting — KPIs tied to data</span>
+            <span class="capture-caption">Reporting aggregates stock movements, purchasing, sales, production and quality within the authorised scope. No decorative figures: indicators are calculated from recorded data.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Enlarge screenshot</span>
+          </span>
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <a class="capture-card" href="assets/img/captures/pilotage-tableau-de-bord.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/captures/pilotage-tableau-de-bord.jpg" width="1440" height="900" loading="lazy" alt="Dashboard screen in the SCHAIN365 ERP: real counters filtered by scope and recent audit activity">
+          <span class="capture-body">
+            <span class="capture-title"><i class="bi bi-speedometer2"></i>5 · Dashboard — the consolidated view</span>
+            <span class="capture-caption">Counters filtered by site and recent audit activity: management sees the same scope as the teams, with no intermediate re-keying.</span>
+            <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Enlarge screenshot</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resultats">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <div class="eyebrow">Outcomes and measurement</div>
+        <h2>What the pilot demonstrates — without inventing gains.</h2>
+        <p class="lead">
+          A credible pilot is not judged on a marketing percentage, but on indicators measured before and after,
+          like for like.
+        </p>
+        <div class="honest-note">
+          <strong>Nothing is pre-filled.</strong> The indicators opposite will be completed with your data during
+          scoping, then measured during the pilot. No result can be guaranteed before measurement.
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="table-responsive">
+          <table class="table metric-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Indicator to track</th>
+                <th scope="col">What we compare before / after</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Material shortages</td>
+                <td>Number and criticality of shortages within the selected scope, before and after the pilot.</td>
+              </tr>
+              <tr>
+                <td>Idle stock</td>
+                <td>Quantities and value tied up beyond the actual needs of the business.</td>
+              </tr>
+              <tr>
+                <td>Inventory discrepancies</td>
+                <td>Gap between theoretical stock and physical stock actually counted.</td>
+              </tr>
+              <tr>
+                <td>Time to availability</td>
+                <td>Time between physical receipt and real availability in the ERP.</td>
+              </tr>
+              <tr>
+                <td>Requirement reliability</td>
+                <td>Gap between MRP proposals and the decisions actually taken by the teams.</td>
+              </tr>
+              <tr>
+                <td>Reporting lead time</td>
+                <td>Time needed to obtain a consolidated, verifiable indicator.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-secondary mt-3 mb-0">
+          The method is deliberately simple: record the baseline before the pilot, compare at a comparable
+          activity level, document gaps and decisions. The review is written and shared.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-3">
+      <div class="col-lg-6">
+        <div class="result-panel">
+          <h3><i class="bi bi-check2-circle text-success me-1"></i>Observed in the demonstration</h3>
+          <ul>
+            <li><strong>Receiving → stock:</strong> a validated receipt creates the expected stock movement at the order cost.</li>
+            <li><strong>Stock:</strong> balances are read from movements and reservations, with no parallel spreadsheet.</li>
+            <li><strong>MRP:</strong> the requirements calculation is dated, traced and submitted for confirmation before any decision.</li>
+            <li><strong>Reporting:</strong> indicators are recalculated from recorded data and the authorised scope.</li>
+            <li><strong>Audit:</strong> sensitive operations leave a trace that can be reviewed.</li>
+          </ul>
+          <p class="small text-secondary mb-0">Behaviours observed in the demo ERP. These are not economic results measured at a customer.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="result-panel no-claims">
+          <h3><i class="bi bi-shield-exclamation text-warning me-1"></i>What we do not promise</h3>
+          <ul>
+            <li><strong>No generic gain percentage</strong> and no pre-filled return on investment.</li>
+            <li><strong>No invented customer testimonial</strong>: this document is an illustrative scenario.</li>
+            <li><strong>No price without scope</strong>: pilot, subscription and implementation are quoted separately after scoping.</li>
+            <li><strong>No real-time Excel sync</strong>: XLSX imports are supported, not a live spreadsheet.</li>
+            <li><strong>No real customer data in the demo</strong>: fictional demonstration data only.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="deroule">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow">How it runs</div>
+      <h2>A pilot in four stages, with clear deliverables.</h2>
+      <p class="lead mx-auto" style="max-width:820px">
+        Schedule and fixed fee are agreed during scoping, once the scope and data availability have been checked.
+        No wider rollout is committed automatically.
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-3">
+        <div class="case-step">
+          <div class="step-kicker">1</div>
+          <h3>Scope</h3>
+          <p>Select one site, warehouse or item family, one priority flow and the key users.</p>
+          <ul>
+            <li>Baseline indicators and measurement method</li>
+            <li>Written go / no-go criteria</li>
+            <li>Data and team availability</li>
+          </ul>
+          <div class="deliverable"><strong>Deliverable:</strong> approved scoping note.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-3">
+        <div class="case-step">
+          <div class="step-kicker">2</div>
+          <h3>Set up</h3>
+          <p>Install SCHAIN365 on representative data, migrate the relevant master data and configure the scope.</p>
+          <ul>
+            <li>Sites, warehouses, roles and permissions</li>
+            <li>XLSX imports of master data and opening stock</li>
+            <li>Consistency checks before kick-off</li>
+          </ul>
+          <div class="deliverable"><strong>Deliverable:</strong> ready environment and validated dataset.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-3">
+        <div class="case-step">
+          <div class="step-kicker">3</div>
+          <h3>Run the thread</h3>
+          <p>Operate receiving → stock → MRP → reporting with the users, inside the ERP and not in a mock-up.</p>
+          <ul>
+            <li>Receive an order and check the created movement</li>
+            <li>Read balances, alerts and reservations</li>
+            <li>Run MRP and review the indicators</li>
+          </ul>
+          <div class="deliverable"><strong>Deliverable:</strong> replayed scenario and documented open points.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-3">
+        <div class="case-step">
+          <div class="step-kicker">4</div>
+          <h3>Measure and decide</h3>
+          <p>Record indicators like for like, compare to the baseline and decide on the next step.</p>
+          <ul>
+            <li>Written review with facts, gaps and limits</li>
+            <li>Estimate for the next rollout phase</li>
+            <li>Shared go / no-go decision</li>
+          </ul>
+          <div class="deliverable"><strong>Deliverable:</strong> pilot review and formal decision.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-navy">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-8">
+        <div class="eyebrow">Next step</div>
+        <h2>And on your scope, what would we see?</h2>
+        <p class="lead mb-0">
+          Describe your priority flow, your sites and the indicators you track today. We will come back with a pilot
+          frame, a fixed fee and a schedule to approve — with no commitment to a wider rollout.
+        </p>
+      </div>
+      <div class="col-lg-4 d-flex flex-column gap-2">
+        <a class="btn btn-brand btn-lg" href="index-en.html?offer=Paid%20pilot#contact"><i class="bi bi-flag me-1"></i>Scope a pilot</a>
+        <a class="btn btn-outline-brand btn-lg" href="index-en.html#tarifs">See engagement modes</a>
+      </div>
+    </div>
+    <p class="small text-white-50 mt-4 mb-0">
+      Prefer to see the ERP first? <a class="text-white" href="presentation-en.html">Open the presentation</a>
+      or <a class="text-white" href="index-en.html#preuves">browse the screenshots on the homepage</a>.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-brand"><span class="brand-mark">S365</span> SCHAIN365</div>
+        <p class="mb-0">The simple multi-site ERP for SMEs. Stock, purchasing, production, sales and finance on one single platform.</p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white">Discover</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="index-en.html#solution">The cost of inaction</a></li>
+          <li><a href="index-en.html#preuves">Evidence</a></li>
+          <li><a href="index-en.html#tarifs">Engagement modes</a></li>
+          <li><a href="presentation-en.html">Customer presentation</a></li>
+          <li><a href="etude-de-cas.html">Version française</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white">Contact</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="mailto:mezianeotk@gmail.com" data-contact-email data-subject="SCHAIN365 demo request"><i class="bi bi-envelope me-1"></i><span data-contact-email-label>mezianeotk@gmail.com</span></a></li>
+          <li data-channel-wrap="phone" hidden><a href="tel:" data-contact-phone><i class="bi bi-telephone me-1"></i><span data-contact-phone-label></span></a></li>
+          <li data-channel-wrap="whatsapp" hidden><a href="#" data-contact-whatsapp target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>WhatsApp Business</a></li>
+          <li><a href="index-en.html#contact"><i class="bi bi-calendar-check me-1"></i>Book my demo</a></li>
+          <li><a href="presentation-en.html"><i class="bi bi-easel2 me-1"></i>View the presentation</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 small">
+      <span>&copy; <span data-year></span> SCHAIN365. All rights reserved.</span>
+      <span>Simple deployment - No Docker - Real data only.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="contact-dock no-print" data-contact-dock hidden aria-label="Quick contact">
+  <a class="contact-dock-btn" data-channel-wrap="phone" data-contact-phone href="tel:" aria-label="Call SCHAIN365"><i class="bi bi-telephone-fill"></i></a>
+  <a class="contact-dock-btn contact-dock-wa" data-channel-wrap="whatsapp" data-contact-whatsapp href="#" target="_blank" rel="noopener" aria-label="WhatsApp SCHAIN365"><i class="bi bi-whatsapp"></i></a>
+  <a class="contact-dock-btn" href="mailto:mezianeotk@gmail.com" data-contact-email data-subject="SCHAIN365 demo request" aria-label="Email SCHAIN365"><i class="bi bi-envelope-fill"></i></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
