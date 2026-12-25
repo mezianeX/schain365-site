@@ -155,6 +155,8 @@
       if (provider === "web3forms") {
         payload.access_key = formCfg.accessKey || "";
         payload.botcheck = payload._gotcha || "";
+        payload.replyto = payload.email || "";
+        payload.from_name = payload.name || "";
       }
 
       var headers = { Accept: "application/json" };
