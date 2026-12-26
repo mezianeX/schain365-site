@@ -440,7 +440,7 @@ window.SCHAIN365_DEMOS = [
       "Ouvrir /health/ et lire l'état default, hub et storage.",
       "Montrer que la sonde ne nécessite pas de connexion.",
       "Rappeler manage.py check et makemigrations --check --dry-run.",
-      "Montrer la preuve de QA : 506 passed, 2 skipped."
+      "Montrer la preuve de QA : 586 tests, 584 passed, 2 skipped."
     ],
     expect: "Un état honnête, vérifiable en une requête HTTP.",
     guard: "Aucune simulation : la sonde interroge réellement les bases configurées."

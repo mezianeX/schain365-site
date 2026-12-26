@@ -253,10 +253,10 @@
       expect: "Prix standard, remise, net et devise DZD visibles ; aucun SKU « MP-… » dans le formulaire d'ajout.", links: [
         { label: "Commandes", kind: "erp", path: "/sales/" }
       ] },
-    { phase: "Démo", min: 3, title: "10b. Planification MRP — le besoin net",
-      action: "Ouvrir <code>/planning/</code> et le détail du calcul « MRP janvier 2026 ». Les lignes sont éclatées depuis les commandes client et ordres de fabrication réels, puis tenant compte du stock disponible et des commandes d'achat ouvertes.",
-      say: "« Le MRP ne fabrique aucune donnée : il agrège des commandes et des OF existants, éclate les nomenclatures validées et propose des besoins nets que vous validez. »",
-      expect: "1 calcul MRP validé avec lignes de besoins nets et sources traçables.", links: [
+    { phase: "Démo", min: 3, title: "10b. Planification MRP — le besoin net daté",
+      action: "Ouvrir <code>/planning/</code> et le détail du calcul « MRP janvier 2026 ». Le moteur multi-niveaux calcule un besoin net daté à partir des commandes client et ordres de fabrication réels : stock disponible (stock de sécurité protégé) et achats ouverts alloués une seule fois par date (FEFO), nomenclature valide à la date du besoin, puis propositions de transfert, achat avec minimum de commande ou production plafonnée par la capacité.",
+      say: "« Le MRP ne fabrique aucune donnée : il agrège des commandes et des OF existants, alloue le stock et les achats en cours à partir de leur date de réception, éclate la nomenclature valide à la date du besoin et propose transferts, achats ou production. Rien n'est créé sans confirmation. »",
+      expect: "1 calcul MRP validé avec lignes tracées ; le détail expose allocations, minimum de commande, reliquats et propositions exécutables.", links: [
         { label: "MRP", kind: "erp", path: "/planning/" }
       ] },
     { phase: "Démo", min: 3, title: "11. Matrice de pouvoir (RBAC)",

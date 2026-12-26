@@ -108,7 +108,7 @@
       <div class="grid-2">
         <div class="panel"><h3>Foundation & governance</h3><p>Multi-site organisation, master data, users & roles, permission matrix, audit, versioned DMS, /health/.</p></div>
         <div class="panel"><h3>Operations</h3><p>Stock and immutable movements, inter-site transfers, physical inventory, PDA receiving.</p></div>
-        <div class="panel"><h3>Purchasing, production & quality</h3><p>Orders and partial receipts, 3-way match, bills of materials and manufacturing orders, quality controls and non-conformities.</p></div>
+        <div class="panel"><h3>Purchasing, production & quality</h3><p>Orders and partial receipts, 3-way match, bills of materials and real work orders, dated multi-level MRP (stock and open purchases allocated once by date, transfers, purchases with minimum order quantity or capacity-capped production proposed for confirmation), quality controls and non-conformities.</p></div>
         <div class="panel"><h3>Cost, sales & steering</h3><p>Landed costs, stock/COGS valuation, sales and deliveries, certified KPIs, explicit GL/AR/AP, inter-site synchronisation.</p></div>
       </div>
     </section>
@@ -188,7 +188,7 @@
         <div class="panel"><h3>Application</h3><p>Django 5 - Python 3.13 - Django Templates - HTMX - Bootstrap 5.</p></div>
         <div class="panel"><h3>Data</h3><p>SQLite for evaluation, PostgreSQL for production. psycopg driver included.</p></div>
         <div class="panel"><h3>Security</h3><p>Server-side RBAC, HMAC, hardened HTTPS, Secure cookies, HSTS, startup checks.</p></div>
-        <div class="panel"><h3>Quality</h3><p>568 tests: 566 passed, 2 skipped, 79.84% coverage, verified migrations, real diagnostics.</p></div>
+        <div class="panel"><h3>Quality</h3><p>586 tests: 584 passed, 2 skipped, 80.05% coverage, verified migrations, real diagnostics.</p></div>
       </div>
       <p class="text-white-50 mt-4 mb-0">No React, no Docker, no Microsoft service required.</p>
     </section>
@@ -249,7 +249,7 @@
         </figure>
         <figure class="deck-proof">
           <a href="assets/img/captures/mrp-calculs.jpg" target="_blank" rel="noopener"><img src="assets/img/captures/mrp-calculs.jpg" width="1440" height="430" loading="lazy" alt="MRP calculations screen: calculation MRP-000001 validated for January 2026 on site SITE-01"></a>
-          <figcaption><strong>MRP — recalculated requirements</strong>MRP-000001 "January 2026 MRP", site SITE-01: a dated calculation submitted for confirmation.</figcaption>
+          <figcaption><strong>MRP — recalculated requirements</strong>MRP-000001 "January 2026 MRP", site SITE-01: a dated calculation submitted for confirmation. The current MRP engine calculates a multi-level net requirement (stock and open purchases allocated once, bill of materials valid on the requirement date).</figcaption>
         </figure>
         <figure class="deck-proof">
           <a href="assets/img/captures/pilotage-reporting.jpg" target="_blank" rel="noopener"><img src="assets/img/captures/pilotage-reporting.jpg" width="1440" height="900" loading="lazy" alt="Reporting and KPI screen: indicators calculated from stock movements, purchasing, sales, production and quality"></a>
@@ -275,7 +275,7 @@
         <strong>Illustrative scenario</strong> built on the demo ERP (fictional data: PO-2026-00125, BR-2026-00048, MRP-000001). Qualitative observations, no invented performance figures.
       </div>
       <div class="grid-2 deck-cols-2">
-        <div class="panel"><h3>Observed in the demo ERP</h3><p>Validated receipt → stock movement at order cost; balances read from movements and reservations; MRP dated, traced and submitted for confirmation; KPIs recalculated from recorded data; audit trail available for review.</p></div>
+        <div class="panel"><h3>Observed in the demo ERP</h3><p>Validated receipt → stock movement at order cost; balances read from movements and reservations; MRP dated, traced, multi-level (single allocation, bill of materials valid on the date) and submitted for confirmation; KPIs recalculated from recorded data; audit trail available for review.</p></div>
         <div class="panel"><h3>Measurement framework — not filled in</h3><p>Material shortages, tied-up stock, inventory variances, time to availability, requirement reliability, reporting time: baseline values at scoping, comparison at constant scope. Nothing is pre-filled.</p></div>
         <div class="panel"><h3>Pilot in four stages</h3><p><strong>1 Scope</strong>: one site, one priority flow, baseline indicators, go / no-go criteria. <strong>2 Set up</strong>: representative data, master data, configuration. <strong>3 Run the flow</strong>: order → receipt → stock → MRP → reporting. <strong>4 Measure and decide</strong>: like-for-like reading, written review.</p></div>
         <div class="panel"><h3>Explicit limits</h3><p>Not a real customer, no measured economic gain, no ROI and no percentage. Amounts and identifiers visible in the captures belong to the fictional demo dataset.</p></div>
@@ -306,7 +306,7 @@
         <li><strong>Honest synchronisation</strong>: signed events and audited conflicts, no silent overwrite.</li>
         <li><strong>Security by design</strong>: server-side RBAC, reasoned override with before/after, immutable audit.</li>
         <li><strong>Simple deployment</strong>: one server, PostgreSQL, HTTPS - no Docker or cluster.</li>
-        <li><strong>Verifiable</strong>: 568 tests, 566 passed, 2 skipped, 79.84% coverage, documentation delivered.</li>
+        <li><strong>Verifiable</strong>: 586 tests, 584 passed, 2 skipped, 80.05% coverage, documentation delivered.</li>
       </ul>
     </section>
 

@@ -152,7 +152,7 @@
           <img src="assets/img/captures/mrp-calculs.jpg" width="1440" height="430" loading="lazy" alt="MRP calculations screen in the SCHAIN365 ERP: validated MRP-000001 run for January 2026 on site SITE-01 with 5 lines">
           <span class="capture-body">
             <span class="capture-title"><i class="bi bi-diagram-3"></i>3 · MRP — requirements recalculated</span>
-            <span class="capture-caption">MRP-000001 “MRP janvier 2026” proposes requirements for site SITE-01 from orders, manufacturing orders, stock and open purchases. The calculation is a dated snapshot proposed for confirmation: no order is launched behind the teams' backs.</span>
+            <span class="capture-caption">MRP-000001 “MRP janvier 2026” proposes requirements for site SITE-01 from orders, manufacturing orders, stock and open purchases. The calculation is a dated snapshot proposed for confirmation: no order is launched behind the teams' backs. The current MRP engine calculates a multi-level net requirement: stock (safety stock protected) and open purchases allocated once by date (FEFO), a bill of materials valid on the requirement date, then proposals for transfer, purchase with minimum order quantity or capacity-capped production.</span>
             <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Enlarge screenshot</span>
           </span>
         </a>
@@ -247,7 +247,7 @@
           <ul>
             <li><strong>Receiving → stock:</strong> a validated receipt creates the expected stock movement at the order cost.</li>
             <li><strong>Stock:</strong> balances are read from movements and reservations, with no parallel spreadsheet.</li>
-            <li><strong>MRP:</strong> the requirements calculation is dated, traced and submitted for confirmation before any decision.</li>
+            <li><strong>MRP:</strong> the requirements calculation is dated, traced and multi-level (stock and open purchases allocated once by date, bill of materials valid on the requirement date); it is still submitted for confirmation before any decision.</li>
             <li><strong>Reporting:</strong> indicators are recalculated from recorded data and the authorised scope.</li>
             <li><strong>Audit:</strong> sensitive operations leave a trace that can be reviewed.</li>
           </ul>

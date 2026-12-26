@@ -108,7 +108,7 @@
       <div class="grid-2">
         <div class="panel"><h3>Socle & gouvernance</h3><p>Organisation multi-sites, référentiels, comptes & rôles, matrice de pouvoir, audit, DMS versionné, /health/.</p></div>
         <div class="panel"><h3>Opérations</h3><p>Stock et mouvements immuables, transferts inter-sites, inventaires physiques, réception PDA.</p></div>
-        <div class="panel"><h3>Achats, production & qualité</h3><p>Commandes et réceptions partielles, rapprochement 3 voies, BOM et ordres de fabrication, contrôles qualité et non-conformités.</p></div>
+        <div class="panel"><h3>Achats, production & qualité</h3><p>Commandes et réceptions partielles, rapprochement 3 voies, BOM et ordres de fabrication au réel, MRP multi-niveaux daté (stock et achats ouverts alloués une seule fois par date, transferts, achats avec minimum de commande ou production plafonnée par la capacité proposés à la confirmation), contrôles qualité et non-conformités.</p></div>
         <div class="panel"><h3>Coût, commercial & pilotage</h3><p>Coûts débarqués, valorisation stock/COGS, ventes et livraisons, KPI certifiés, GL/AR/AP explicite, synchronisation inter-sites.</p></div>
       </div>
     </section>
@@ -188,7 +188,7 @@
         <div class="panel"><h3>Application</h3><p>Django 5 · Python 3.13 · Django Templates · HTMX · Bootstrap 5.</p></div>
         <div class="panel"><h3>Données</h3><p>SQLite pour l'évaluation, PostgreSQL pour la production. Pilote psycopg inclus.</p></div>
         <div class="panel"><h3>Sécurité</h3><p>RBAC serveur, HMAC, HTTPS durci, cookies Secure, HSTS, contrôles de démarrage.</p></div>
-        <div class="panel"><h3>Qualité</h3><p>568 tests : 566 passed, 2 skipped, couverture 79,84 %, migrations vérifiées, diagnostics réels.</p></div>
+        <div class="panel"><h3>Qualité</h3><p>586 tests : 584 passed, 2 skipped, couverture 80,05 %, migrations vérifiées, diagnostics réels.</p></div>
       </div>
       <p class="text-white-50 mt-4 mb-0">Aucun React, aucun Docker, aucun service Microsoft requis.</p>
     </section>
@@ -249,7 +249,7 @@
         </figure>
         <figure class="deck-proof">
           <a href="assets/img/captures/mrp-calculs.jpg" target="_blank" rel="noopener"><img src="assets/img/captures/mrp-calculs.jpg" width="1440" height="430" loading="lazy" alt="Écran Calculs MRP : calcul MRP-000001 validé pour janvier 2026 sur le site SITE-01"></a>
-          <figcaption><strong>MRP — les besoins recalculés</strong>MRP-000001 « MRP janvier 2026 », site SITE-01 : un calcul daté, proposé à la confirmation.</figcaption>
+          <figcaption><strong>MRP — les besoins recalculés</strong>MRP-000001 « MRP janvier 2026 », site SITE-01 : un calcul daté, proposé à la confirmation. Le moteur MRP actuel calcule un besoin net multi-niveaux (allocation unique du stock et des achats ouverts, nomenclature valide à la date).</figcaption>
         </figure>
         <figure class="deck-proof">
           <a href="assets/img/captures/pilotage-reporting.jpg" target="_blank" rel="noopener"><img src="assets/img/captures/pilotage-reporting.jpg" width="1440" height="900" loading="lazy" alt="Écran Reporting et KPI : indicateurs calculés sur les mouvements, achats, ventes, production et qualité"></a>
@@ -275,7 +275,7 @@
         <strong>Scénario illustratif</strong> construit sur l'ERP de démonstration (données fictives : PO-2026-00125, BR-2026-00048, MRP-000001). Constats qualitatifs, aucun chiffre de performance inventé.
       </div>
       <div class="grid-2 deck-cols-2">
-        <div class="panel"><h3>Constaté dans l'ERP de démonstration</h3><p>Réception validée → mouvement de stock au coût de la commande ; soldes lus depuis les mouvements et réservations ; MRP daté, tracé et soumis à confirmation ; KPI recalculés sur les données enregistrées ; audit consultable.</p></div>
+        <div class="panel"><h3>Constaté dans l'ERP de démonstration</h3><p>Réception validée → mouvement de stock au coût de la commande ; soldes lus depuis les mouvements et réservations ; MRP daté, tracé, multi-niveaux (allocation unique, nomenclature valide à la date) et soumis à confirmation ; KPI recalculés sur les données enregistrées ; audit consultable.</p></div>
         <div class="panel"><h3>Cadre de mesure — non chiffré</h3><p>Ruptures matières, stock immobilisé, écarts d'inventaire, délai de mise à disposition, fiabilité des besoins, délai de reporting : valeurs de départ au cadrage, comparaison à périmètre égal. Rien n'est pré-rempli.</p></div>
         <div class="panel"><h3>Pilote en 4 temps</h3><p><strong>1 Cadrer</strong> : un site, un flux prioritaire, indicateurs de départ, critère go / no-go. <strong>2 Mettre en route</strong> : données représentatives, référentiels, paramétrage. <strong>3 Dérouler le fil</strong> : commande → réception → stock → MRP → reporting. <strong>4 Mesurer et décider</strong> : relevé à périmètre égal, bilan écrit.</p></div>
         <div class="panel"><h3>Limites explicites</h3><p>Pas un client réel, pas de gain économique mesuré, pas de ROI ni de pourcentage. Les montants et identifiants visibles dans les captures appartiennent au jeu de démonstration fictif.</p></div>
@@ -306,7 +306,7 @@
         <li><strong>Synchronisation honnête</strong> : événements signés et conflits audités, pas d'écrasement silencieux.</li>
         <li><strong>Sécurité par conception</strong> : RBAC serveur, override motivé avec avant/après, audit immuable.</li>
         <li><strong>Déploiement simple</strong> : un serveur, PostgreSQL, HTTPS — pas de Docker ni de cluster.</li>
-        <li><strong>Vérifiable</strong> : 568 tests, 566 passed, 2 skipped, couverture 79,84 %, documentation livrée.</li>
+        <li><strong>Vérifiable</strong> : 586 tests, 584 passed, 2 skipped, couverture 80,05 %, documentation livrée.</li>
       </ul>
     </section>
 

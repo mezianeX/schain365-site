@@ -152,7 +152,7 @@
           <img src="assets/img/captures/mrp-calculs.jpg" width="1440" height="430" loading="lazy" alt="Écran Calculs MRP de l'ERP SCHAIN365 : calcul MRP-000001 validé pour janvier 2026 sur le site SITE-01 avec 5 lignes">
           <span class="capture-body">
             <span class="capture-title"><i class="bi bi-diagram-3"></i>3 · MRP — les besoins recalculés</span>
-            <span class="capture-caption">MRP-000001 « MRP janvier 2026 » propose les besoins sur le site SITE-01 à partir des commandes, ordres de fabrication, stocks et achats en cours. Le calcul est un instantané daté, proposé à la confirmation : aucune commande n'est lancée dans le dos des équipes.</span>
+            <span class="capture-caption">MRP-000001 « MRP janvier 2026 » propose les besoins sur le site SITE-01 à partir des commandes, ordres de fabrication, stocks et achats en cours. Le calcul est un instantané daté, proposé à la confirmation : aucune commande n'est lancée dans le dos des équipes. Le moteur MRP actuel calcule un besoin net multi-niveaux : allocation unique du stock (stock de sécurité protégé) et des achats ouverts par date (FEFO), nomenclature valide à la date du besoin, puis propositions de transfert, d'achat avec minimum de commande ou de production plafonnée par la capacité.</span>
             <span class="capture-zoom"><i class="bi bi-arrows-fullscreen me-1"></i>Agrandir la capture</span>
           </span>
         </a>
@@ -247,7 +247,7 @@
           <ul>
             <li><strong>Réception → stock :</strong> une réception validée crée le mouvement de stock attendu, au coût de la commande.</li>
             <li><strong>Stock :</strong> les soldes se lisent depuis les mouvements et les réservations, sans tableur parallèle.</li>
-            <li><strong>MRP :</strong> le calcul des besoins est daté, tracé et soumis à confirmation avant toute décision.</li>
+            <li><strong>MRP :</strong> le calcul des besoins est daté, tracé et multi-niveaux (allocation unique du stock et des achats ouverts par date, nomenclature valide à la date du besoin) ; il reste soumis à confirmation avant toute décision.</li>
             <li><strong>Pilotage :</strong> les indicateurs sont recalculés depuis les données enregistrées et le périmètre autorisé.</li>
             <li><strong>Audit :</strong> les opérations sensibles laissent une trace consultable.</li>
           </ul>
