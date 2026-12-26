@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SCHAIN365 — customer presentation: gains, multi-site ERP, architecture, infrastructure requirements and getting started.">
+  <meta name="description" content="SCHAIN365 — customer presentation: gains, proof, illustrative case study, engagement modes, multi-site ERP, architecture, infrastructure requirements and getting started.">
   <title>Customer presentation — SCHAIN365</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f9d8f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -24,7 +24,7 @@
       <span class="brand-mark">S365</span><strong>SCHAIN365</strong>
       <span class="text-white-50 ms-2">- Customer presentation</span>
     </a>
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
       <a class="btn btn-outline-light btn-sm" href="presentation.html">FR</a>
       <a class="btn btn-outline-light btn-sm" href="demo-temps-reel.html">Live demo (FR)</a>
       <button class="btn btn-outline-light btn-sm" type="button" data-fullscreen>
@@ -43,7 +43,7 @@
 
   <div class="deck-controls no-print mt-3">
     <button type="button" data-slide-prev aria-label="Previous slide"><i class="bi bi-chevron-left"></i></button>
-    <span class="deck-count"><span data-slide-current>1</span> / <span data-slide-total>20</span></span>
+    <span class="deck-count"><span data-slide-current>1</span> / <span data-slide-total>23</span></span>
     <button type="button" data-slide-next aria-label="Next slide"><i class="bi bi-chevron-right"></i></button>
   </div>
 
@@ -235,6 +235,68 @@
 
     <!-- 15 -->
     <section class="slide">
+      <div class="eyebrow">Proof</div>
+      <h2>The real ERP, not a mock-up</h2>
+      <div class="deck-proof-grid">
+        <figure class="deck-proof">
+          <a href="assets/img/captures/reception-enregistree.jpg" target="_blank" rel="noopener"><img src="assets/img/captures/reception-enregistree.jpg" width="1440" height="900" loading="lazy" alt="Purchase order screen: receipt BR-2026-00048 recorded for purchase order PO-2026-00125"></a>
+          <figcaption><strong>Receiving — the document and its fact</strong>PO-2026-00125 and receipt BR-2026-00048, with batch and compliance.</figcaption>
+        </figure>
+        <figure class="deck-proof">
+          <a href="assets/img/captures/stock-soldes.jpg" target="_blank" rel="noopener"><img src="assets/img/captures/stock-soldes.jpg" width="1440" height="900" loading="lazy" alt="Stock balances screen: physical, reserved, blocked, in transit and available by site, warehouse and batch"></a>
+          <figcaption><strong>Stock — the calculated balance</strong>Physical, reserved, blocked, in transit and available by site, warehouse and batch.</figcaption>
+        </figure>
+        <figure class="deck-proof">
+          <a href="assets/img/captures/mrp-calculs.jpg" target="_blank" rel="noopener"><img src="assets/img/captures/mrp-calculs.jpg" width="1440" height="430" loading="lazy" alt="MRP calculations screen: calculation MRP-000001 validated for January 2026 on site SITE-01"></a>
+          <figcaption><strong>MRP — recalculated requirements</strong>MRP-000001 "January 2026 MRP", site SITE-01: a dated calculation submitted for confirmation.</figcaption>
+        </figure>
+        <figure class="deck-proof">
+          <a href="assets/img/captures/pilotage-reporting.jpg" target="_blank" rel="noopener"><img src="assets/img/captures/pilotage-reporting.jpg" width="1440" height="900" loading="lazy" alt="Reporting and KPI screen: indicators calculated from stock movements, purchasing, sales, production and quality"></a>
+          <figcaption><strong>Reporting — KPIs tied to data</strong>Indicators calculated from recorded stock movements, purchasing, sales, production and quality.</figcaption>
+        </figure>
+        <figure class="deck-proof">
+          <a href="assets/img/captures/pilotage-tableau-de-bord.jpg" target="_blank" rel="noopener"><img src="assets/img/captures/pilotage-tableau-de-bord.jpg" width="1440" height="900" loading="lazy" alt="Dashboard screen: counters filtered by scope and recent audit activity"></a>
+          <figcaption><strong>Dashboard — the overview</strong>Counters filtered by scope and recent audit activity.</figcaption>
+        </figure>
+        <div class="deck-proof-note">
+          <strong>Fictional demo data</strong>
+          <span>No customer data. Identifiers PO-2026-00125, BR-2026-00048 and MRP-000001 are fictional. Captures taken on 26/12/2026.</span>
+          <span class="mt-2">See the <a href="etude-de-cas-en.html">illustrative case study</a>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide">
+      <div class="eyebrow">Case study / pilot · Illustrative scenario</div>
+      <h2>This is not a real customer testimonial</h2>
+      <div class="deck-notice mb-3">
+        <strong>Illustrative scenario</strong> built on the demo ERP (fictional data: PO-2026-00125, BR-2026-00048, MRP-000001). Qualitative observations, no invented performance figures.
+      </div>
+      <div class="grid-2 deck-cols-2">
+        <div class="panel"><h3>Observed in the demo ERP</h3><p>Validated receipt → stock movement at order cost; balances read from movements and reservations; MRP dated, traced and submitted for confirmation; KPIs recalculated from recorded data; audit trail available for review.</p></div>
+        <div class="panel"><h3>Measurement framework — not filled in</h3><p>Material shortages, tied-up stock, inventory variances, time to availability, requirement reliability, reporting time: baseline values at scoping, comparison at constant scope. Nothing is pre-filled.</p></div>
+        <div class="panel"><h3>Pilot in four stages</h3><p><strong>1 Scope</strong>: one site, one priority flow, baseline indicators, go / no-go criteria. <strong>2 Set up</strong>: representative data, master data, configuration. <strong>3 Run the flow</strong>: order → receipt → stock → MRP → reporting. <strong>4 Measure and decide</strong>: like-for-like reading, written review.</p></div>
+        <div class="panel"><h3>Explicit limits</h3><p>Not a real customer, no measured economic gain, no ROI and no percentage. Amounts and identifiers visible in the captures belong to the fictional demo dataset.</p></div>
+      </div>
+      <p class="deck-links mt-3 mb-0">Full case study: <a href="etude-de-cas-en.html">etude-de-cas-en.html</a> · Limits, measurements and detailed steps.</p>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide">
+      <div class="eyebrow">Engagement modes</div>
+      <h2>Three ways to start, no amount without scoping</h2>
+      <div class="grid-2 deck-cols-2">
+        <div class="panel"><h3>Paid pilot</h3><p>Fixed-fee package. One site, warehouse or product family; set-up on representative data; key-user training; baseline and end indicators compared at constant scope; written review and go / no-go decision.</p></div>
+        <div class="panel"><h3>Subscription</h3><p>Scope-based. Selected modules, per site and per user; updates and backups; support and dedicated contact according to the chosen level; progressive extension of sites, users and modules.</p></div>
+        <div class="panel"><h3>Implementation</h3><p>Project. Master data and opening data migration (XLSX imports); configuration of sites, roles, rights and rules; installation, HTTPS and backups; training and support.</p></div>
+        <div class="panel"><h3>What drives the price</h3><p>Number of sites and users; selected modules; volume and quality of data to migrate; hosting and operations; training and support; pilot duration.</p></div>
+      </div>
+      <p class="deck-links mt-3 mb-0">No invented price list and no hidden fees: scope is agreed first, then the quote separates pilot, implementation and subscription. <a href="index-en.html#tarifs">See the engagement modes</a>.</p>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide">
       <div class="eyebrow">Differentiators</div>
       <h2>Why choose SCHAIN365</h2>
       <ul>
@@ -247,7 +309,7 @@
       </ul>
     </section>
 
-    <!-- 16 -->
+    <!-- 19 -->
     <section class="slide">
       <div class="eyebrow">What now?</div>
       <h2>Your numbers. Your demo. Your decision.</h2>
@@ -258,10 +320,10 @@
         <div class="panel"><h3>Step 3</h3><p>Clear quote based on scope: sites, users, support.</p></div>
         <div class="panel"><h3>Contact</h3><p class="mb-0"><a class="text-white" href="mailto:mezianeotk@gmail.com" data-contact-email data-subject="SCHAIN365 demo request"><span data-contact-email-label>mezianeotk@gmail.com</span></a><br><span class="text-white-50">Fast reply for any demo request.</span></p><p class="mb-0 mt-2"><a class="text-white" href="index-en.html#contact">Demo form</a><span data-channel-wrap="phone" hidden> · <a class="text-white" href="tel:" data-contact-phone><span data-contact-phone-label></span></a></span><span data-channel-wrap="whatsapp" hidden> · <a class="text-white" href="#" data-contact-whatsapp target="_blank" rel="noopener">WhatsApp</a></span></p></div>
       </div>
-      <p class="text-white-50 mt-4 mb-0">Thank you - SCHAIN365 - Real data only.</p>
+      <p class="deck-links mt-4 mb-0">Illustrative case study: <a href="etude-de-cas-en.html">etude-de-cas-en.html</a> · Engagement modes: <a href="index-en.html#tarifs">index-en.html#tarifs</a> · Thank you - SCHAIN365 - Real data only.</p>
     </section>
 
-    <!-- 17 -->
+    <!-- 20 -->
     <section class="slide">
       <div class="eyebrow">Lots 1-3 · Operations</div>
       <h2>From purchase order to invoice, with a continuous trail</h2>
@@ -273,7 +335,7 @@
       </div>
     </section>
 
-    <!-- 18 -->
+    <!-- 21 -->
     <section class="slide">
       <div class="eyebrow">Lots 4-5 · Real cost</div>
       <h2>Import, landed costs and valuation</h2>
@@ -285,7 +347,7 @@
       </div>
     </section>
 
-    <!-- 19 -->
+    <!-- 22 -->
     <section class="slide">
       <div class="eyebrow">Lot 6 · Governance</div>
       <h2>Documents, audit and certified BI</h2>
@@ -297,7 +359,7 @@
       </div>
     </section>
 
-    <!-- 20 -->
+    <!-- 23 -->
     <section class="slide">
       <div class="eyebrow">Lot 7 · Finance</div>
       <h2>GL / AR / AP: posting without paying</h2>
