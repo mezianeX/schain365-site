@@ -325,7 +325,7 @@
       if (deckRoot) {
         window.print();
       } else {
-        window.location.href = "presentation.html?print=1";
+        window.location.href = (isEn ? "presentation-en.html" : "presentation.html") + "?print=1";
       }
     });
   });

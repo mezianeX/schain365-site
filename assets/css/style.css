@@ -291,6 +291,11 @@ a.capture-card:hover, a.capture-card:focus {
 .metric-table td:first-child { color:var(--brand-navy); }
 @media (max-width: 767.98px) { .metric-table td:first-child { white-space:normal; } }
 
+@media (max-width: 575.98px) {
+  /* Évite le débordement horizontal de 12 px des lignes Bootstrap .g-5 dans un container mobile. */
+  .row.g-5 { --bs-gutter-x: 1.5rem; }
+}
+
 @media print {
   .navbar, .deck-controls, .deck-hint, footer, .contact-dock, .no-print { display:none !important; }
   .deck { background:#fff; color:#000; padding:0; }
